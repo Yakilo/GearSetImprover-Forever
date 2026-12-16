@@ -412,7 +412,7 @@ local function DrawTooltipOrderPage(tab, page)
         for i, p in ipairs(list) do
             local row = rows[i]
             if not row then
-                row = CreateFrame("Frame", nil, holder, _BACKDROP_TEMPLATE)
+                row = CreateFrame("Frame", nil, holder, _G._BACKDROP_TEMPLATE)
                 row:SetSize(PAGE_WIDTH - 12, 28)
                 GSI_UI:SkinCard(row, 0.14, 0.14, 0.16, 0.7)
 
@@ -420,7 +420,7 @@ local function DrawTooltipOrderPage(tab, page)
                 row._label:SetPoint("LEFT", 10, 0)
                 row._label:SetJustifyH("LEFT")
 
-                row._down = CreateFrame("Button", nil, row, _BACKDROP_TEMPLATE)
+                row._down = CreateFrame("Button", nil, row, _G._BACKDROP_TEMPLATE)
                 row._down:SetSize(24, 22)
                 row._down:SetPoint("RIGHT", -8, 0)
                 GSI_UI:SkinButton(row._down, nil, "SECONDARY")
@@ -430,7 +430,7 @@ local function DrawTooltipOrderPage(tab, page)
                 downTex:SetTexture("Interface\\AddOns\\GearSetImprover\\Textures\\OverlayChevron.png")
                 downTex:SetRotation(math.pi)
 
-                row._up = CreateFrame("Button", nil, row, _BACKDROP_TEMPLATE)
+                row._up = CreateFrame("Button", nil, row, _G._BACKDROP_TEMPLATE)
                 row._up:SetSize(24, 22)
                 row._up:SetPoint("RIGHT", row._down, "LEFT", -4, 0)
                 GSI_UI:SkinButton(row._up, nil, "SECONDARY")
