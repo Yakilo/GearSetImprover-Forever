@@ -20,7 +20,7 @@ from it, and a release is cut from it.
 | `Features/` | What the player sees or triggers outside the main window: tooltip lines, bag and merchant overlays, toasts, minimap button, equipping, macros, spec sets, clean-up, the wish list. | yes |
 | `UI/` | The main window: design system (`UI_Shared.lua`), shell, tabs (the settings are one of them), modals. | yes |
 | `Locales/` | Translations of the addon's own texts, one folder per language (`Locales/README.md`). | yes |
-| `Libs/` | Embedded libraries with generated game data: `LibForeverItemData-1.0` (sets, item stats, gear catalog, enchantments), `LibForeverTrinketData-1.0` (trinkets, the Use and proc effects of other gear, simmed values, BiS lists), `LibForeverLoot` (dungeons, raids, their bosses and what each drops, with the chances players saw: a copy of a release of its own repository), `LibStub`. | yes, with their licences, without READMEs |
+| `Libs/` | Embedded libraries with generated game data: `LibForeverItemData-1.0` (sets, item stats, gear catalog, enchantments), `LibForeverTrinketData-1.0` (trinkets, the Use and proc effects of other gear, simmed values, BiS lists), `LibForeverLoot` (dungeons, raids, their bosses and what each drops, with the chances players saw: a copy of a release of its own repository), `LibStub`; and one without data, `LibDanpielUI` (the settings window several addons share, `/daddons`: a copy of its own repository, https://github.com/Danpiel/LibDanpielUI; GSI's page in it is `UI/UI_SharedSettings.lua`). | yes, with their licences, without READMEs |
 | `Fonts/`, `Textures/` | Assets the code names. | yes |
 | `tools/` | Development only: checks, the weights tool, the sim tool, data generators, localization, release packer. | no |
 | `docs/` | This page. | no |
@@ -63,21 +63,25 @@ hand-made profile of every spec and mode), `Profiles_Sim` (generated: simmed
 weights laid over the hand-made ones at load), `RaceBonus` (racials),
 `Overrides` (hand-made values of procs and special effects, by item ID, and
 of set bonuses that change a class ability, by set ID and piece count:
-`GSI_Overrides.Sets`).
+`GSI_Overrides.Sets`), `ScoreScale` (generated: what each spec's best sets come
+to by GSI's score, in each mode).
 
 **Scoring**: `StatWeights` (the weights in force: profile, custom values,
 race, talents), `TooltipScanner` (stats from tooltips in any client language),
 `TooltipCache` (the scores' revision: the number the score caches follow; no
 tooltip line is kept), `CapMath` (hit and expertise caps and tiers), `EnchantBonus`
-(what an enchantment gives: the generated stats, hand-made values for procs and
-for the enchantments of raids Forever has not opened; a proc whose worth
+(what an enchantment gives: the generated stats, hand-made values for procs
+and threat; a proc whose worth
 depends on the class and talent tree, as Insight's, by spec; where simbot's
 enchant sweep simmed a proc for the spec, `EnchantSimValues`, the sim in place
 of the hand-made value; each stat for the spec: healing beside spell damage
 only for healers, attack speed, crit or hit of some attacks only for the specs
 whose attacks they are),
-`SocketBonus`, `SetBonus`, `ItemScore` (one item's score),
-`OptimizationEngine` (the best set across slots), `CompareEngine` (an item
+`SocketBonus`, `SetBonus`, `ItemScore` (one item's score, in the gear worn or,
+with `CalculateIn`, in a saved set; hit, defense and expertise from talents are
+those of the talent group that plays the spec, `GSI_StatWeights:GetSpecTalents`),
+`OptimizationEngine` (the best set across slots), `ScoreColor` (how high a
+set's score is for its spec, as an item quality), `CompareEngine` (an item
 against what is worn), `SetPlanner` (the best whole set out of gear not owned
 yet, for Gear to get: a search over the candidates of every slot, a few
 milliseconds a frame, scored as one set with caps and set bonuses; with a stat
@@ -88,7 +92,9 @@ spellstones, scrolls of imbue, poisons), each scored for the hand it goes on
 where simbot simmed the off hand apart, what their reagents cost (for an item a quest
 gives, what the quest asks for): Auctionator's last scan, vendors' prices, and
 the two picks for each item: the best one, and a cheaper one that keeps at
-least half of its gain).
+least half of its gain; for the whole list of an item also what the score has
+nothing for and what comes from raids Forever has not opened, `ph = 2` in the
+data, which is never a pick).
 
 **Features**: `TooltipHook`, `ItemOverlay`, `UpgradeToast`, `MinimapButton`,
 `SideTab`, `MerchantOverlay`, `JunkTab`, `EquipManager`, `MacroPresets`,
@@ -128,8 +134,9 @@ player's place for one call. `GetPlayerClass`, `GetLevel`, `GetRace`,
 `GSI_StatWeights:GetActiveSpecIndex` and `GSI_TalentIntegration:GetSnapshot`
 then answer for it (its talents are the ones read when its inspect came,
 `ReadInspectSnapshot`), and the optimizer's cap baseline counts only its
-talents, race and level: the client's hit and defense are the player's. The
-engines' caches do not say whom they were filled for, so
+talents, race and level: the client's hit and defense are the player's.
+Enchantments follow one rule in every score, the player's and another's: "Ignore
+item enchants", asked through `GSI_EnchantBonus:Counted`. The engines' caches do not say whom they were filled for, so
 `GSI_OptimizationEngine:EvaluateFor` puts the player's aside while it runs.
 Code reached from `EvaluateSetup` reads the character through `ClassicData`,
 not from the "player" unit.
@@ -312,9 +319,10 @@ survival profiles and AoE profiles without a rotation stay hand-made.
 | `Libs/LibForeverTrinketData-1.0/Data/Trinkets.lua`, `Data/Locales/Trinkets_*.lua` | `tools/forever-data/build.js` | Wowhead tooltips, `wowsims-trinkets.json` (`build.js --wowsims <db.json>`), `manual.js` |
 | `Libs/LibForeverTrinketData-1.0/Data/Gear.lua` | `tools/forever-data/build.js` | the English Wowhead tooltips of the items in `gear-ids.txt` (from the catalog: `build.js --gear-ids`), `wowsims-gear.json` (`build.js --wowsims <db.json>`), `manual.js` |
 | `Libs/LibForeverItemData-1.0/Data/Items.lua` | `tools/forever-data/items.js` | wowsims/forever `db.json` |
-| `Libs/LibForeverItemData-1.0/Data/Enchants.lua` | `tools/forever-data/enchants.js` | wowsims/forever `db.json` (what each enchantment gives and goes on, where its formula or item comes from; the temporary enchantments of weapons among its consumables); LibForeverProfessions' `dataset/forever-professions.json` (a release tag of https://github.com/Danpiel/LibForeverProfessions: the recipes, their reagents, trainers' and vendors' prices); `enchant-sources.json` (what the quests that give an arcanum or a mantle ask for and what vendors ask for the mantles: Wowhead's WoW Forever pages) |
+| `Libs/LibForeverItemData-1.0/Data/Enchants.lua` | `tools/forever-data/enchants.js` | wowsims/forever `db.json` (what each enchantment gives and goes on, where its formula or item comes from; the temporary enchantments of weapons among its consumables); LibForeverProfessions' `dataset/forever-professions.json` (a release tag of https://github.com/Danpiel/LibForeverProfessions: the recipes, their reagents, trainers' and vendors' prices); `enchant-sources.json` (what the quests that give an arcanum or a mantle ask for, what vendors ask for the mantles, and the level and item level the armor kits, scopes and other items ask for: Wowhead's WoW Forever pages) |
 | `Libs/LibForeverItemData-1.0/Data/Catalog.lua` | `tools/forever-data/catalog.js` | wowsims/forever `db.json`; the open raids' bosses and their drops from LibForeverLoot's `dataset/forever-loot.json` (a release tag of https://github.com/Danpiel/LibForeverLoot); the gear Forever's professions make that `db.json` has not (its own new recipes, low level crafts) from LibForeverProfessions' `dataset/forever-professions.json` and the items' English Wowhead tooltips (`catalog.js --craft-ids` writes `craft-ids.txt`, `fetch.js items craft-ids.txt enUS` caches them) |
 | `Libs/LibForeverTrinketData-1.0/Data/BiS.lua` | `tools/forever-data/bis.js` | Wowhead Best in Slot guides |
+| `Weights/ScoreScale.lua` | simbot's `go run ./cmd/gsiscale -addon <this checkout>` (under two minutes, sims nothing) | the addon itself: its weights, item values and gear catalog, run outside the game. Again when these change much; a few points move no colour |
 | `Libs/LibForeverLoot/` (the whole folder) | `tools/forever-data/loot.js` | a release tag of [LibForeverLoot](https://github.com/Danpiel/LibForeverLoot), whose CI rebuilds it every day from the game's tables, EG Link and AllTheThings |
 | `Locales/<locale>/Strings.lua` (new keys) | `tools/l10n.js` | `L["..."]` in the code |
 | `tools/luacheck/wow_forever.lua` | `tools/luacheck-globals.js` | `/gsi dumpapi` in game |

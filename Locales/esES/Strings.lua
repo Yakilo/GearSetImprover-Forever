@@ -18,7 +18,7 @@ GSI_AddTranslations("esES", {
     ["Silent mode (no chat output)"] = "Modo silencioso (sin mensajes en el chat)",
     ["SCORING"] = "PUNTUACIÓN",
     ["Ignore item enchants"] = "Ignorar los encantamientos de los objetos",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "Las puntuaciones y comparaciones no cuentan los encantamientos, así que cada objeto se valora por sí mismo.",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "Las puntuaciones no cuentan los encantamientos, así que cada objeto se valora por sí mismo: en las descripciones y los iconos de los objetos, en la ventana de GSI y también en la puntuación del equipo de otro jugador. Si se desactiva, cuentan en todos ellos.",
     ["Include situational effects"] = "Incluir efectos situacionales",
     ["Ignore item level requirements"] = "Ignorar los requisitos de nivel de los objetos",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "Los objetos de nivel superior al tuyo cuentan como utilizables: Mejor en bolsas y sus botones de equipar los ofrecen, y los avisos de mejora los muestran por muy por encima de tu nivel que estén. El juego decide si se puede equipar; si lo rechaza, el objeto vuelve a la bolsa. Las descripciones emergentes y la Limpieza siempre los comparan.",
@@ -206,6 +206,9 @@ GSI_AddTranslations("esES", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "Ajustes",
     ["GEAR SCORE"] = "PUNTUACIÓN DE EQUIPO",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "El color muestra lo alta que es la puntuación para tu especialización, de gris a naranja como la calidad de los objetos.",
+    ["Best set of rare items"] = "Mejor conjunto de objetos raros",
+    ["Best set of all gear"] = "Mejor conjunto de todo el equipo",
     ["OPTIMAL"] = "ÓPTIMO",
     ["Specialization"] = "Especialización",
     ["Mode"] = "Modo",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("esES", {
     ["The whole set to get; a star puts an item on the list"] = "El conjunto completo a conseguir; una estrella añade el objeto a la lista",
     ["Where to get it"] = "Dónde conseguirlo",
     ["Each item's source and boss, the new raids included"] = "Origen y jefe de cada objeto, incluidas las nuevas bandas",
-    ["The best for each item, poisons and oils for each hand"] = "Lo mejor para cada objeto, venenos y aceites para cada mano",
     ["Simmed weights"] = "Pesos simulados",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "Atributos, abalorios, conjuntos y encantamientos de simulaciones nuevas",
     ["Ratings on icons"] = "Valoración en iconos",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("esES", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "Solo lo que puedes obtener",
     ["The other side's PvP gear and crafts you cannot use left out"] = "Sin el equipo JcJ del otro bando ni artesanía que no puedes usar",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("esES", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "Todas las características",
+    ["All resistances"] = "Todas las resistencias",
+    ["Weapon damage"] = "Daño del arma",
+    ["Cannot be had yet: its raid is not open."] = "Aún no se puede conseguir: su banda no está abierta.",
+    ["Click: close the list."] = "Clic: cerrar la lista.",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "Clic: todos los encantamientos, parches de armadura y otras mejoras para este objeto.",
+    ["Not open yet"] = "Aún no abierto",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "Lo mejor para cada objeto; un clic los muestra todos, con parches",
 })

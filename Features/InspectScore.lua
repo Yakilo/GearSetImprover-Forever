@@ -17,8 +17,11 @@
 -- addon's request, so its answer still reaches it.
 -- The gear is scored as the GSI window scores the player's (its total),
 -- with that player's class, race, level and talents in the player's place
--- (GSI_OptimizationEngine:EvaluateFor). A result is kept per player (GUID)
--- for five minutes. Off: GearSetImproverDB.inspectScores == false.
+-- (GSI_OptimizationEngine:EvaluateFor). Its enchantments count when the
+-- player's own do ("Ignore item enchants", GSI_EnchantBonus:Counted).
+-- The number is coloured by how high it is for that spec (GSI_ScoreColor).
+-- A result is kept per player (GUID) for five minutes. Off:
+-- GearSetImproverDB.inspectScores == false.
 
 GSI_InspectScore = {}
 
@@ -42,7 +45,7 @@ local WHITE = { 1, 1, 1 }
 local GREY = { 0.6, 0.6, 0.6 }
 
 -- guid -> { state, at, ... }. state: "asked" (GSI's request is out), "reading" (the answer came: reading and
--- scoring), "done" (score, class, spec), "notalents" (no talent data: no spec to score for), "lost" (no answer,
+-- scoring), "done" (score, class, spec, quality, color), "notalents" (no talent data: no spec to score for), "lost" (no answer,
 -- or the answer was gone before it was read; retryAt: when to ask again)
 local results = {}
 local pruneAt = 0
@@ -157,7 +160,7 @@ local function LineFor(r)
         local color = _G.RAID_CLASS_COLORS and _G.RAID_CLASS_COLORS[r.class]
         local hex = color and type(color.colorStr) == "string" and color.colorStr or "ffffffff"
         local spec = specData and specData.name and L[specData.name] or ""
-        return LABEL .. " |c" .. hex .. spec .. "|r", string.format("%.1f", r.score), WHITE
+        return LABEL .. " |c" .. hex .. spec .. "|r", string.format("%.1f", r.score), r.color or WHITE
     elseif r.state == "notalents" then
         return LABEL, L["talents unknown"], GREY
     elseif r.state == "lost" then
@@ -238,7 +241,10 @@ Score = function(guid)
         -- err: why, for /dump GSI_InspectScore:GetResult(UnitGUID("mouseover"))
         Store(guid, { state = "lost", at = now, retryAt = now + RETRY_AFTER, err = tostring(score) })
     else
-        Store(guid, { state = "done", at = now, score = score, class = who.class, spec = who.spec })
+        local okColor, quality = pcall(GSI_ScoreColor.OfSetup, GSI_ScoreColor, r.setup, score, who.spec, mode, who)
+        quality = okColor and quality or nil
+        Store(guid, { state = "done", at = now, score = score, class = who.class, spec = who.spec, quality = quality,
+            color = quality and { GSI_ScoreColor:RGB(quality) } })
     end
     Render(guid, false)
 end
@@ -419,6 +425,13 @@ end
 -- A result, for the checks (tools/check/ui.lua)
 function M:GetResult(guid)
     return results[guid]
+end
+
+-- Forgets the scores kept, after a setting they were made with changed: the next hover asks for the gear again
+function M:ResetScores()
+    for guid, r in pairs(results) do
+        if r.state == "done" then results[guid] = nil end
+    end
 end
 
 -- Starts or stops listening, after the setting changed (on or off)

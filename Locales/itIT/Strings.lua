@@ -18,7 +18,7 @@ GSI_AddTranslations("itIT", {
     ["Silent mode (no chat output)"] = "Modalità silenziosa (nessun messaggio in chat)",
     ["SCORING"] = "PUNTEGGIO",
     ["Ignore item enchants"] = "Ignora gli incantamenti degli oggetti",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "Punteggi e confronti non considerano gli incantamenti, così un oggetto è valutato per sé stesso.",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "I punteggi non considerano gli incantamenti, così un oggetto è valutato per sé stesso: nei tooltip e sulle icone degli oggetti, nella finestra di GSI e anche nel punteggio dell'equipaggiamento di un altro giocatore. Se disattivato, contano ovunque.",
     ["Include situational effects"] = "Includi effetti situazionali",
     ["Ignore item level requirements"] = "Ignora i requisiti di livello degli oggetti",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "Gli oggetti sopra il tuo livello contano come utilizzabili: Il Migliore nello Zaino e i suoi pulsanti Equipaggia li propongono, e le notifiche di miglioramento li mostrano per quanto sopra il tuo livello siano. Il gioco decide se si può indossare un oggetto; uno rifiutato torna nello zaino. I tooltip e la Pulizia li confrontano sempre.",
@@ -206,6 +206,9 @@ GSI_AddTranslations("itIT", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "Impostazioni",
     ["GEAR SCORE"] = "PUNTEGGIO EQUIPAGGIAMENTO",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "Il colore mostra quanto è alto il punteggio per la tua specializzazione, da grigio ad arancione come la qualità degli oggetti.",
+    ["Best set of rare items"] = "Miglior set di oggetti rari",
+    ["Best set of all gear"] = "Miglior set di tutto l'equipaggiamento",
     ["OPTIMAL"] = "OTTIMALE",
     ["Specialization"] = "Specializzazione",
     ["Mode"] = "Modalità",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("itIT", {
     ["The whole set to get; a star puts an item on the list"] = "L'intero set da ottenere; una stella mette l'oggetto nella lista",
     ["Where to get it"] = "Dove ottenerlo",
     ["Each item's source and boss, the new raids included"] = "Fonte e boss di ogni oggetto, nuove incursioni incluse",
-    ["The best for each item, poisons and oils for each hand"] = "Il migliore per ogni oggetto, veleni e oli per ogni mano",
     ["Simmed weights"] = "Pesi simulati",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "Statistiche, monili, set e incantamenti da simulazioni recenti",
     ["Ratings on icons"] = "Punteggi sulle icone",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("itIT", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "Solo ciò che puoi ottenere",
     ["The other side's PvP gear and crafts you cannot use left out"] = "Senza l'equipaggiamento PvP dell'altra parte né creazioni inutilizzabili",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("itIT", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "Tutte le statistiche",
+    ["All resistances"] = "Tutte le resistenze",
+    ["Weapon damage"] = "Danni dell'arma",
+    ["Cannot be had yet: its raid is not open."] = "Non ancora ottenibile: la sua incursione non è aperta.",
+    ["Click: close the list."] = "Clic: chiudi la lista.",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "Clic: tutti gli incantamenti, i kit d'armatura e gli altri miglioramenti per questo oggetto.",
+    ["Not open yet"] = "Non ancora aperto",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "Il migliore per ogni oggetto; un clic li mostra tutti, kit compresi",
 })

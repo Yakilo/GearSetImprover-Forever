@@ -18,7 +18,7 @@ GSI_AddTranslations("frFR", {
     ["Silent mode (no chat output)"] = "Mode silencieux (aucun message dans le chat)",
     ["SCORING"] = "CALCUL DES SCORES",
     ["Ignore item enchants"] = "Ignorer les enchantements des objets",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "Les scores et les comparaisons laissent de côté les enchantements : un objet est jugé pour lui-même.",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "Les scores laissent de côté les enchantements : un objet est jugé pour lui-même, dans les infobulles et sur les icônes d'objets, dans la fenêtre de GSI comme dans le score de l'équipement d'un autre joueur. Désactivé, ils comptent partout.",
     ["Include situational effects"] = "Inclure les effets situationnels",
     ["Ignore item level requirements"] = "Ignorer le niveau requis des objets",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "Les objets au-dessus de votre niveau comptent comme utilisables : Meilleur équipement et ses boutons Équiper les proposent, et les alertes d'amélioration les montrent, quel que soit l'écart avec votre niveau. C'est le jeu qui décide si on peut les porter ; un objet refusé retourne dans le sac. Les infobulles et le Nettoyage les comparent toujours.",
@@ -206,6 +206,9 @@ GSI_AddTranslations("frFR", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "Paramètres",
     ["GEAR SCORE"] = "SCORE D'ÉQUIPEMENT",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "La couleur indique si le score est élevé pour votre spécialisation, du gris à l'orange comme la qualité des objets.",
+    ["Best set of rare items"] = "Meilleur ensemble d'objets rares",
+    ["Best set of all gear"] = "Meilleur ensemble, tout équipement",
     ["OPTIMAL"] = "OPTIMAL",
     ["Specialization"] = "Spécialisation",
     ["Mode"] = "Mode",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("frFR", {
     ["The whole set to get; a star puts an item on the list"] = "Tout l'ensemble à obtenir ; une étoile met l'objet dans la liste",
     ["Where to get it"] = "Où l'obtenir",
     ["Each item's source and boss, the new raids included"] = "Source et boss de chaque objet, nouveaux raids compris",
-    ["The best for each item, poisons and oils for each hand"] = "Le meilleur pour chaque objet, poisons et huiles pour chaque main",
     ["Simmed weights"] = "Poids simulés",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "Caractéristiques, bijoux, ensembles et enchantements de simulations récentes",
     ["Ratings on icons"] = "Cotes sur les icônes",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("frFR", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "Seulement l'accessible",
     ["The other side's PvP gear and crafts you cannot use left out"] = "Sans l'équipement JcJ de l'autre camp ni l'artisanat inutilisable",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("frFR", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "Toutes les caractéristiques",
+    ["All resistances"] = "Toutes les résistances",
+    ["Weapon damage"] = "Dégâts de l'arme",
+    ["Cannot be had yet: its raid is not open."] = "Pas encore disponible : son raid n'est pas ouvert.",
+    ["Click: close the list."] = "Clic : fermer la liste.",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "Clic : tous les enchantements, renforts d'armure et autres améliorations pour cet objet.",
+    ["Not open yet"] = "Pas encore ouvert",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "Le meilleur par objet ; un clic les montre tous, renforts compris",
 })

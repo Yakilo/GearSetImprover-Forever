@@ -18,7 +18,7 @@ GSI_AddTranslations("koKR", {
     ["Silent mode (no chat output)"] = "조용한 모드 (대화창 출력 없음)",
     ["SCORING"] = "점수 계산",
     ["Ignore item enchants"] = "아이템 마법부여 무시",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "점수와 비교에서 마법부여를 제외하여 아이템 자체만으로 평가합니다.",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "점수에서 마법부여를 제외하여 아이템 자체만으로 평가합니다. 아이템 툴팁과 아이콘, GSI 창, 다른 플레이어의 장비 점수에 똑같이 적용됩니다. 끄면 모든 곳에서 마법부여가 포함됩니다.",
     ["Include situational effects"] = "상황별 효과 포함",
     ["Ignore item level requirements"] = "아이템 요구 레벨 무시",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "레벨보다 높은 아이템도 사용 가능한 것으로 취급합니다. 가방 내 최고 장비와 장착 버튼이 해당 아이템을 제안하고, 장비 획득 알림도 레벨 차이와 관계없이 표시합니다. 장착 가능 여부는 게임이 결정하며, 거부된 아이템은 가방으로 돌아갑니다. 툴팁과 정리는 항상 이런 아이템을 비교합니다.",
@@ -206,6 +206,9 @@ GSI_AddTranslations("koKR", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "설정",
     ["GEAR SCORE"] = "장비 점수",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "색상은 현재 전문화 기준으로 점수가 얼마나 높은지를 아이템 품질처럼 회색에서 주황색까지로 나타냅니다.",
+    ["Best set of rare items"] = "희귀 아이템 최고 세트",
+    ["Best set of all gear"] = "전체 장비 최고 세트",
     ["OPTIMAL"] = "최적",
     ["Specialization"] = "전문화",
     ["Mode"] = "모드",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("koKR", {
     ["The whole set to get; a star puts an item on the list"] = "얻을 세트 전체; 별표로 아이템을 목록에 추가",
     ["Where to get it"] = "획득처",
     ["Each item's source and boss, the new raids included"] = "모든 아이템의 출처와 보스, 새 공격대 포함",
-    ["The best for each item, poisons and oils for each hand"] = "아이템마다 최고의 마법부여, 양손 각각의 독과 오일",
     ["Simmed weights"] = "시뮬레이션 가중치",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "최신 시뮬레이션의 능력치, 장신구, 세트, 마법부여",
     ["Ratings on icons"] = "아이콘 위 평가",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("koKR", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "얻을 수 있는 것만",
     ["The other side's PvP gear and crafts you cannot use left out"] = "상대 진영 PvP 장비와 쓸 수 없는 제작품 제외",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("koKR", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "모든 능력치",
+    ["All resistances"] = "모든 저항력",
+    ["Weapon damage"] = "무기 공격력",
+    ["Cannot be had yet: its raid is not open."] = "아직 얻을 수 없음: 해당 공격대가 열리지 않았습니다.",
+    ["Click: close the list."] = "클릭: 목록 닫기.",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "클릭: 이 아이템에 쓸 수 있는 모든 마법부여, 방어구 키트 및 기타 강화.",
+    ["Not open yet"] = "아직 열리지 않음",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "아이템마다 최고의 마법부여, 클릭하면 방어구 키트까지 모두 표시",
 })

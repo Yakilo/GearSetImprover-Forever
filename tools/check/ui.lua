@@ -269,7 +269,9 @@ local function itemInfo(item)
 end
 -- What is on an item: the worn ones have more of it than anything in the bags, so the plate there
 -- scores worse than what is worn
+local statsNow   -- a check's own stats (item) while it needs them, else nil: the addon keeps itemStats from load
 local function itemStats(item)
+    if statsNow then return statsNow(item) end
     local id = itemId(item)
     if id then return { ITEM_MOD_STRENGTH_SHORT = (id < 20000) and 40 or 10 } end
 end
@@ -415,6 +417,10 @@ STUBS.C_Container = {
         local item = bag == 0 and bagItems[slot]
         if type(item) == "string" then return item end
         if item then return fakeLink(item) end
+    end,
+    GetContainerItemID = function(bag, slot)
+        local item = bag == 0 and bagItems[slot]
+        if item then return itemId(item) end
     end,
 }
 STUBS.C_AddOns = {
@@ -658,12 +664,14 @@ local function run(locale, style)
     newWidget("Frame", "MapQuestInfoRewardsFrame").RewardButtons = {}
 
     stage = label .. " load"
+    -- Every file of an addon gets the same table, as in the client
+    local addonTable = {}
     for _, path in ipairs(tocFiles(locale)) do
         local chunk, err = loadfile(path)
         if not chunk then
             problem(tostring(err))
         else
-            try(path, chunk, "GearSetImprover", {})
+            try(path, function() chunk("GearSetImprover", addonTable) end)
         end
     end
     if type(rawget(_G, "GSI_UI")) ~= "table" then
@@ -712,6 +720,28 @@ local function run(locale, style)
         end
         GSI_UI:ResetWindowGeometry()
         if saved.window ~= nil then problem("Reset size and position kept the saved size and place") end
+    end)
+
+    stage = label .. " shared settings"
+    -- GSI's page in the shared settings window (/daddons): it opens, every switch goes on and off,
+    -- and the values are the ones they were
+    try("shared settings", function()
+        local shared = rawget(_G, "LibDanpielUI_1")
+        shared:Menu("GearSetImprover")
+        local host = shared.frame.hosts.GearSetImprover
+        local switches = 0
+        for _, w in ipairs({ unpack(created) }) do
+            if rawget(w, "__kind") == "CheckButton" and rawget(w, "__parent") == host then
+                switches = switches + 1
+                local was = w:GetChecked()
+                w:Click()
+                if w:GetChecked() == was then problem("switch " .. switches .. " of the shared settings does not change") end
+                w:Click()
+                if w:GetChecked() ~= was then problem("switch " .. switches .. " of the shared settings does not change back") end
+            end
+        end
+        if switches ~= 10 then problem("the shared settings have " .. switches .. " switches, not 10") end
+        shared.frame:Hide()
     end)
 
     stage = label .. " text size"
@@ -1220,6 +1250,49 @@ local function run(locale, style)
                         rawset(_G, "Auctionator", nil)
                         total(cheaper)
                         total(best)
+                        -- The whole list for an item: a click on the chest's row opens it, with the armor kits, what
+                        -- the score has nothing for and what is not to be had yet, which is never a pick; a second
+                        -- click closes it. An armor kit asks the player's level its tooltip names, not its item level.
+                        local kit
+                        for _, e in ipairs(data.list) do if e.e == 8719 then kit = e end end
+                        if not (kit and kit.lv == 60 and kit.il == 45) then
+                            problem("Wild Leather Armor Kit does not ask level 60 and an item of level 45")
+                        end
+                        local function listed(opts)
+                            local by = {}
+                            for _, o in ipairs(opts or {}) do by[o.x.e] = o end
+                            return by
+                        end
+                        local picksOf, allOf = listed(A:Options(5)), listed(A:Options(5, nil, nil, true))
+                        if not (picksOf[8719] and picksOf[8491]) then problem("the chest's picks have no armor kits") end
+                        if picksOf[2503] then problem("Core Armor Kit is a pick before its raid opens") end
+                        if not (allOf[2503] and A:IsLater(allOf[2503].x)) then problem("the chest's whole list has no Core Armor Kit") end
+                        if not listed(A:Options(8, nil, nil, true))[911] then problem("the feet's whole list has no Minor Speed") end
+                        local function shown()
+                            local count, chest = 0, nil
+                            for _, r in ipairs(frame.rows or {}) do
+                                if r:IsShown() and r.ench then
+                                    count = count + 1
+                                    if r.foldKey == "slot5" then chest = r end
+                                    r:GetScript("OnEnter")(r)
+                                    r:GetScript("OnLeave")(r)
+                                end
+                            end
+                            return count, chest
+                        end
+                        local whole = 0
+                        for _ in pairs(allOf) do whole = whole + 1 end
+                        local closed, chest = shown()
+                        if not chest then problem("the chest has no enchantment row") return end
+                        chest:GetScript("OnClick")(chest, "LeftButton")
+                        runTimers()
+                        local opened, again = shown()
+                        if opened ~= closed + whole then
+                            problem(string.format("the chest's row opens to %d enchantments, not %d", opened - closed, whole))
+                        end
+                        again:GetScript("OnClick")(again, "LeftButton")
+                        runTimers()
+                        if shown() ~= closed then problem("a second click does not close the list of enchantments") end
                         -- back to the slot the tab opened on, for the clicks below
                         frame.slotButtons[1]:GetScript("OnClick")(frame.slotButtons[1], "LeftButton")
                         runTimers()
@@ -1800,14 +1873,253 @@ local function run(locale, style)
             return { isPlayer = true, isBags = true, bag = 0, slot = 2 }
         end
         GSI_CompareEngine:ResetCache()
-        local setup = GSI_CompareEngine:GetSetSetup("Variant test", 1, "ST")
+        -- a spec not played: the spec played would take the stronger head worn in its place
+        local notPlayed = (GSI_StatWeights:GetActiveSpecIndex() == 1) and 2 or 1
+        local setup = GSI_CompareEngine:GetSetSetup("Variant test", notPlayed, "ST")
         assert(setup and setup[INVSLOT_HEAD] and setup[INVSLOT_HEAD].link == saved, "wrong variant used for set scoring")
         local items = GSI_UI:ScanBagsForJunk()
         assert(#items == 1 and items[1].link == spare, "the spare suffix should be listed and the saved suffix protected")
     end)
+    -- A set saved before the player had the two-hander and the ring worn now: its main hand is empty (0),
+    -- its first ring slot too, and the ring worn there is the set's second one. A weaker two-hander from
+    -- the bags loses against the set as it does against the weapon worn, instead of gaining its whole score.
+    try("a slot the set left empty keeps the item worn", function()
+        local weaker = fakeLink(20016)
+        bagItems = { weaker }
+        C_EquipmentSet = setmetatable({
+            GetEquipmentSetIDs = function() return { 2 } end,
+            GetEquipmentSetID = function(name) if name == "Saved earlier" then return 2 end end,
+            GetItemIDs = function()
+                return { [INVSLOT_HEAD] = 10001, [INVSLOT_MAINHAND] = 0, [INVSLOT_FINGER2] = 10011 }
+            end,
+            GetItemLocations = function() return {} end,
+        }, { __index = equipmentSets })
+        GSI_CompareEngine:ResetCache()
+        local setup, base = GSI_CompareEngine:GetSetSetup("Saved earlier", 1, "ST")
+        assert(setup, "the set has no setup")
+        local mh = setup[INVSLOT_MAINHAND]
+        assert(mh and mh.link == fakeLink(10016), "the set's empty main hand does not hold the weapon worn")
+        assert(setup[INVSLOT_FINGER1] == nil, "the ring worn is counted twice: in both of the set's ring slots")
+        local _, _, _, delta = GSI_CompareEngine:Compare(weaker, setup, base, 1, "ST")
+        local _, _, _, wornDelta = GSI_CompareEngine:Compare(weaker, nil, nil, 1, "ST")
+        assert(delta and delta < 0, "a weaker two-hander gains against the set: " .. tostring(delta))
+        assert(math.abs(delta - wornDelta) < 0.01,
+            string.format("against the set %.2f, against the gear worn %.2f", delta, wornDelta))
+    end)
+    -- A set saved long ago, behind the gear worn in every slot, each slot one of the ways a set falls behind:
+    -- the slot empty, ignored, an item the player no longer has (not worn, not in the bags, not in the bank
+    -- as last seen) or an older one still in the bags. For the spec played, an item from the bags is compared
+    -- with the gear worn in each slot, as its line without the set would; for another spec the set keeps its
+    -- older items, and a slot it cannot fill keeps the item worn, as putting the set on leaves it.
+    try("a set behind the gear worn compares the spec played with the gear worn, in every slot", function()
+        local active = GSI_StatWeights:GetActiveSpecIndex()
+        local other = (active == 1) and 2 or 1
+        local slots = {}
+        for slot in pairs(EQUIP_LOC) do slots[#slots + 1] = slot end
+        table.sort(slots)
+        local KINDS = { "empty", "ignored", "missing", "older" }
+        local ids, ignoredSlots, kindOf = {}, {}, {}
+        bagItems = {}
+        for i, slot in ipairs(slots) do
+            local kind = KINDS[(i - 1) % #KINDS + 1]
+            kindOf[slot] = kind
+            if kind == "empty" then
+                ids[slot] = 0
+            elseif kind == "ignored" then
+                ids[slot], ignoredSlots[slot] = 1, true
+            elseif kind == "missing" then
+                ids[slot] = 29000 + slot
+            else
+                ids[slot] = 20000 + slot
+                bagItems[#bagItems + 1] = fakeLink(20000 + slot)
+            end
+        end
+        C_EquipmentSet = setmetatable({
+            GetEquipmentSetIDs = function() return { 3 } end,
+            GetEquipmentSetID = function(name) if name == "Long ago" then return 3 end end,
+            GetItemIDs = function() return ids end,
+            GetItemLocations = function() return {} end,
+            GetIgnoredSlots = function() return ignoredSlots end,
+        }, { __index = equipmentSets })
+        local bankWas = GearSetImproverDB.bankLinks
+        GearSetImproverDB.bankLinks = { [UnitGUID("player")] = {} }   -- the bank was seen, and it is empty
+        GSI_CompareEngine:ResetCache()
+
+        local setup = GSI_CompareEngine:GetSetSetup("Long ago", other, "ST")
+        assert(setup, "the set has no setup")
+        for _, slot in ipairs(slots) do
+            local want = (kindOf[slot] == "older") and fakeLink(20000 + slot) or fakeLink(10000 + slot)
+            local got = setup[slot] and setup[slot].link
+            if got ~= want then
+                problem(string.format("spec not played, slot %d (%s): the set holds %s", slot, kindOf[slot], tostring(got)))
+            end
+        end
+
+        local setupNow, base = GSI_CompareEngine:GetSetSetup("Long ago", active, "ST")
+        for _, slot in ipairs(slots) do
+            local hovered = fakeLink(20000 + slot)
+            local _, _, _, delta = GSI_CompareEngine:Compare(hovered, setupNow, base, active, "ST")
+            local _, _, _, wornDelta = GSI_CompareEngine:Compare(hovered, nil, nil, active, "ST")
+            if not (delta and wornDelta and math.abs(delta - wornDelta) < 0.01) then
+                problem(string.format("spec played, slot %d (%s): %s against the set, %s against the gear worn",
+                    slot, kindOf[slot], tostring(delta), tostring(wornDelta)))
+            end
+        end
+        GearSetImproverDB.bankLinks = bankWas
+    end)
+    -- The spec played wears something weaker for a while (a riding trinket, a fishing pole): its set's
+    -- stronger item stays what an item is compared with
+    local wornLink, wornID = GetInventoryItemLink, GetInventoryItemID
+    try("a set stronger than the gear worn stays the comparison", function()
+        local active = GSI_StatWeights:GetActiveSpecIndex()
+        bagItems = { fakeLink(10001) }
+        GetInventoryItemLink = function(unit, slot)
+            if slot == INVSLOT_HEAD then return fakeLink(20001) end
+            return wornLink(unit, slot)
+        end
+        GetInventoryItemID = function(unit, slot)
+            if slot == INVSLOT_HEAD then return 20001 end
+            return wornID(unit, slot)
+        end
+        C_EquipmentSet = setmetatable({
+            GetEquipmentSetIDs = function() return { 4 } end,
+            GetEquipmentSetID = function(name) if name == "Better" then return 4 end end,
+            GetItemIDs = function() return { [INVSLOT_HEAD] = 10001 } end,
+            GetItemLocations = function() return {} end,
+        }, { __index = equipmentSets })
+        GSI_CompareEngine:ResetCache()
+        local setup = GSI_CompareEngine:GetSetSetup("Better", active, "ST")
+        local head = setup and setup[INVSLOT_HEAD] and setup[INVSLOT_HEAD].link
+        assert(head == fakeLink(10001), "the set's stronger head gave way to the weaker one worn: " .. tostring(head))
+    end)
+    GetInventoryItemLink, GetInventoryItemID = wornLink, wornID
     C_EquipmentSet, EquipmentManager_GetLocationData = equipmentSets, decodeLocation
     bagItems = {}
     GSI_CompareEngine:ResetCache()
+
+    -- Dual spec: a spec's line reads the talents of the group that plays the spec and the gear of its set, not the
+    -- talents active now and the gear worn. The set and its spec's talents together pass a cap the set alone does
+    -- not reach, and the stat past the cap is worth next to nothing on the item compared: so with either group
+    -- active and either gear worn, the score and the difference are the same.
+    stage = label .. " set and talents of the spec compared"
+    for _, case in ipairs({
+        -- a Cat with 6% hit on the set and 4% from Nature's Reach; 8% is the cap
+        { what = "hit of a Cat set", class = "DRUID", classID = 11, tree = 1089, spec = 3, lead = 2, other = 4, otherLead = 3,
+            node = 104929, ranks = 2, talentGives = 4, stat = "ITEM_MOD_HIT_RATING_SHORT", perItem = 10, rating = 10,
+            main = "ITEM_MOD_AGILITY_SHORT", mode = "ST" },
+        -- a Protection warrior with 126 defense on the set and 20 from Anticipation; 440 is the cap
+        { what = "defense of a tank set", class = "WARRIOR", classID = 1, tree = 1117, spec = 3, lead = 3, other = 1, otherLead = 1,
+            node = 105975, ranks = 5, talentGives = 20, stat = "ITEM_MOD_DEFENSE_SKILL_RATING_SHORT", perItem = 21, rating = 1,
+            main = "ITEM_MOD_STAMINA_SHORT", mode = "Survival", defense = true },
+    }) do
+        local SLOTS, CAPPED = { 1, 3, 5, 6, 7, 8, 9, 10 }, { [1] = true, [3] = true, [5] = true, [6] = true, [8] = true, [10] = true }
+        local SET, OTHER = 30100, 30200   -- + slot: the spec's set, the other spec's gear
+        local HOVERED = fakeLink(30307)
+        local db = rawget(_G, "GearSetImproverDB")
+        local group, worn, ranks = 1, SET, case.ranks
+        local restore = {}
+        local function swap(t, name, value)
+            restore[#restore + 1] = { t, name, rawget(t, name) }
+            rawset(t, name, value)
+        end
+        local function stats(item)
+            local id = itemId(item)
+            if not id then return nil end
+            local slot = id % 100
+            if id == 30307 then return { [case.main] = 5, [case.stat] = case.perItem } end
+            if id == SET + slot then return { [case.main] = 20, [case.stat] = CAPPED[slot] and case.perItem or nil } end
+            return { ITEM_MOD_INTELLECT_SHORT = 20 }
+        end
+        local function wornStat() return worn == SET and 6 * case.perItem / case.rating or 0 end
+        local function talentStat() return group == 1 and ranks * case.talentGives / case.ranks or 0 end
+        swap(_G, "UnitClass", function() return case.class, case.class, case.classID end)
+        statsNow = stats
+        swap(_G, "GetInventoryItemLink", function(_, slot)
+            for _, s in ipairs(SLOTS) do if s == slot then return fakeLink(worn + slot) end end
+        end)
+        swap(_G, "GetInventoryItemID", function(_, slot)
+            for _, s in ipairs(SLOTS) do if s == slot then return worn + slot end end
+        end)
+        -- the client's own numbers: the talents active and the gear worn
+        swap(_G, "GetHitModifier", function() return case.defense and 0 or talentStat() end)
+        swap(_G, "GetCombatRatingBonus", function() return case.defense and 0 or wornStat() end)
+        swap(_G, "UnitDefenseSkill", function() return 300, case.defense and talentStat() + wornStat() or 0 end)
+        swap(_G, "GetNumSpecGroups", function() return 2 end)
+        swap(GSI_StatWeights, "GetPrimaryTalentTab", function() return group == 1 and case.lead or case.otherLead end)
+        swap(C_SpecializationInfo, "GetActiveSpecGroup", function() return group end)
+        swap(C_SpecializationInfo, "GetCombatConfigIDForSpecGroup", function(g) return g end)
+        swap(C_ClassTalents, "GetActiveConfigID", function() return group end)
+        swap(C_Traits, "GetConfigInfo", function(cfg) if cfg == 1 or cfg == 2 then return { treeIDs = { case.tree } } end end)
+        swap(C_Traits, "GetTreeNodes", function() return { case.node } end)
+        swap(C_Traits, "GetNodeInfo", function(cfg, node)
+            if node == case.node then return { ranksPurchased = cfg == 1 and ranks or 0, maxRanks = case.ranks } end
+        end)
+        swap(C_Traits, "GetGroupDisplayInfoByTreeID", function()
+            return { { groupID = 1, orderIndex = 1 }, { groupID = 2, orderIndex = 2 }, { groupID = 3, orderIndex = 3 } }
+        end)
+        swap(C_Traits, "GetGroupCurrencyInfo", function(cfg)
+            return { { traitNodeGroupID = cfg == 1 and case.lead or case.otherLead, currencyInfos = { { spent = 31 } } } }
+        end)
+        swap(_G, "C_EquipmentSet", setmetatable({
+            GetEquipmentSetIDs = function() return { 5 } end,
+            GetEquipmentSetID = function(name) if name == "Of the spec" then return 5 end end,
+            GetItemIDs = function()
+                local ids = {}
+                for _, s in ipairs(SLOTS) do ids[s] = SET + s end
+                return ids
+            end,
+            GetItemLocations = function() return {} end,
+        }, { __index = equipmentSets }))
+        for _, k in ipairs({ "selectedSpec", "specAuto", "feralSpec", "specTalentGroups", "weightMode", "tankMode" }) do
+            swap(db, k, nil)
+        end
+        db.feralSpec, db.weightMode, db.tankMode = 3, "ST", "Survival"
+        local cachedClass = GSI_ClassicData._cachedPlayerClass
+        GSI_ClassicData._cachedPlayerClass = nil
+
+        local function forget()
+            GSI_TalentIntegration:Invalidate()
+            GSI_StatWeights:InvalidateSpecCache()
+            GSI_StatWeights:InvalidateCache()
+            GSI_ItemScore:ResetCache()
+            GSI_OptimizationEngine:ResetCache()
+            GSI_CompareEngine:ResetCache()
+        end
+        local function line(activeGroup, gear)
+            group, worn = activeGroup, gear
+            bagItems = {}
+            for i, s in ipairs(SLOTS) do bagItems[i] = fakeLink((gear == SET and OTHER or SET) + s) end
+            forget()
+            local setup, base = GSI_CompareEngine:GetSetSetup("Of the spec", case.spec, case.mode)
+            assert(setup and setup[7] and setup[7].link == fakeLink(SET + 7), "the set's legs are not in its setup")
+            local _, _, score, delta = GSI_CompareEngine:Compare(HOVERED, setup, base, case.spec, case.mode)
+            return score, delta
+        end
+        try(case.what, function()
+            local score, delta = line(1, SET)
+            if GSI_StatWeights:GetActiveSpecIndex() ~= case.spec then problem("the first group does not play the spec") end
+            for _, at in ipairs({
+                { "the other spec's talents and gear", 2, OTHER },
+                { "the other spec's talents", 2, SET },
+                { "the other spec's gear", 1, OTHER },
+            }) do
+                local s, d = line(at[2], at[3])
+                if math.abs(s - score) > 0.01 or math.abs(d - delta) > 0.01 then
+                    problem(string.format("%s: %.2f (%+.2f) with its own talents and gear on, %.2f (%+.2f) with %s",
+                        case.what, score, delta, s, d, at[1]))
+                end
+            end
+            ranks = 0
+            local below = line(2, OTHER)
+            if below <= score + 0.01 then
+                problem(string.format("%s: %.2f with the talent, %.2f without: the talent does not count", case.what, score, below))
+            end
+        end)
+        for i = #restore, 1, -1 do rawset(restore[i][1], restore[i][2], restore[i][3]) end
+        GSI_ClassicData._cachedPlayerClass = cachedClass
+        bagItems, statsNow = {}, nil
+        forget()
+    end
 
     -- The score lines are made from the items worn when the tooltip is drawn: a chest from the bags shows a
     -- loss against the stronger one worn, and once that very chest is worn, the next tooltip shows no
@@ -1841,6 +2153,53 @@ local function run(locale, style)
         local after = draw()
         assert(after:find("(+0.0)", 1, true), "the chest worn compared with itself should show no difference:\n" .. after)
     end)
+    GetInventoryItemLink, GetInventoryItemID = wornLink, wornID
+    GSI_CompareEngine:ResetCache()
+
+    -- A ring or a trinket goes where it adds most: in the weaker one's place, whichever slot that is, or in
+    -- the empty slot, where it adds its whole score; two equal ones give the first slot. The one worn in the
+    -- second slot, compared with itself, shows no difference.
+    stage = label .. " paired slots"
+    for _, pair in ipairs({
+        { name = "ring", first = INVSLOT_FINGER1, second = INVSLOT_FINGER2 },
+        { name = "trinket", first = INVSLOT_TRINKET1, second = INVSLOT_TRINKET2 },
+    }) do
+        local first, second = pair.first, pair.second
+        local strong, strong2, weak = fakeLink(10000 + first), fakeLink(10100 + first), fakeLink(20000 + first)
+        local candidate = fakeLink(10200 + first)   -- as strong as the strong ones
+        local function compare(item, worn1, worn2)
+            GetInventoryItemLink = function(unit, slot)
+                if slot == first then return worn1 end
+                if slot == second then return worn2 end
+                return wornLink(unit, slot)
+            end
+            GetInventoryItemID = function(unit, slot)
+                if slot == first or slot == second then return itemId(slot == first and worn1 or worn2) end
+                return wornID(unit, slot)
+            end
+            GSI_CompareEngine:ResetCache()
+            local link, _, score, delta, _, slot = GSI_CompareEngine:Compare(item)
+            return slot, delta, link, score
+        end
+        try("a " .. pair.name .. " is compared with both worn", function()
+            local slot, gain, link = compare(candidate, strong, weak)
+            assert(slot == second and link == weak and gain > 0,
+                string.format("the weaker one is second: slot %s, %s", tostring(slot), tostring(gain)))
+            local slot1, gain1, link1 = compare(candidate, weak, strong)
+            assert(slot1 == first and link1 == weak and math.abs(gain1 - gain) < 0.01,
+                string.format("the weaker one is first: slot %s, %s, not %s", tostring(slot1), tostring(gain1), tostring(gain)))
+            for empty, want in pairs({ [first] = first, [second] = second }) do
+                local at, delta, over, score = compare(weak, empty ~= first and strong or nil,
+                    empty ~= second and strong or nil)
+                assert(at == want and over == nil and delta > 0 and math.abs(delta - score) < 0.1,
+                    string.format("slot %d empty: slot %s, %s of %s", empty, tostring(at), tostring(delta), tostring(score)))
+            end
+            local tie, none = compare(candidate, strong, strong2)
+            assert(tie == first and none == 0, string.format("two equal ones: slot %s, %s", tostring(tie), tostring(none)))
+            local own, same = compare(weak, strong, weak)
+            assert(own == second and same == 0, string.format("the second one itself: slot %s, %s", tostring(own), tostring(same)))
+        end)
+    end
     GetInventoryItemLink, GetInventoryItemID = wornLink, wornID
     GSI_CompareEngine:ResetCache()
 
@@ -2011,6 +2370,39 @@ local function run(locale, style)
     LFTD.SetSimValues = setSimValues
     GSI_OptimizationEngine:ResetCache()
 
+    -- The score's colour (Scoring/ScoreColor.lua): every spec has a scale in each of its modes, its sets rise with
+    -- their quality, and the qualities start where they should; own weights have none
+    do
+        local SC, SW = GSI_ScoreColor, GSI_StatWeights
+        for class, data in pairs(GSI_ClassicData.Classes) do
+            for spec in pairs(data.specs) do
+                local tank = SW:ResolveActiveMode(class, spec, "ST") ~= "ST"
+                for _, m in ipairs(tank and { "Survival", "DMG" } or { "ST", "AOE", "DPS" }) do
+                    local mode = SW:ResolveActiveMode(class, spec, m)
+                    local s = GSI_ScoreScale[class .. ":" .. spec .. ":" .. mode]
+                    if not (s and 0 < s[1] and s[1] < s[2] and s[2] < s[3]) then
+                        problem("no score scale for " .. class .. ":" .. spec .. ":" .. mode .. " (Weights/ScoreScale.lua)")
+                    end
+                end
+            end
+        end
+        local scale = { 400, 600, 1000 }
+        for score, want in pairs({ [0] = 0, [119] = 0, [120] = 1, [239] = 1, [240] = 2, [499] = 2, [500] = 3, [599] = 3,
+            [600] = 4, [899] = 4, [900] = 5 }) do
+            local got = SC:Quality(score, scale)
+            if got ~= want then problem("a score of " .. score .. " has quality " .. got .. ", not " .. want) end
+        end
+        if SC:Paint("a |cffffffff1.0|r |cffffffffb|r", 5):find("|cffffffff1.0", 1, true) then
+            problem("the score's colour code was not changed")
+        end
+        local db = GearSetImproverDB
+        local was = db.customWeights
+        db.customWeights = { ["MAGE-3:ST"] = { Intellect = 1 } }
+        if SC:GetScale("MAGE", 3, "ST") then problem("own weights have a score scale") end
+        if not SC:GetScale("MAGE", 2, "ST") then problem("another spec lost its scale to own weights") end
+        db.customWeights = was
+    end
+
     -- Another player under the cursor (Features/InspectScore.lua): once the cursor has rested on them GSI asks for
     -- an inspect, reads the answer and scores their gear for the spec their talents play, and writes it on their
     -- tooltip. The other player is a mage wearing the player's own gear, with the spec number the player's spec
@@ -2025,11 +2417,14 @@ local function run(locale, style)
     end
     local realTooltip = rawget(_G, "GameTooltip")
     local savedMode = rawget(_G, "GearSetImproverDB").weightMode
+    local savedIgnore = rawget(_G, "GearSetImproverDB").ignoreEnchants
     try("score another player's gear on their tooltip", function()
         local IS, OE, SW, CD = GSI_InspectScore, GSI_OptimizationEngine, GSI_StatWeights, GSI_ClassicData
         local db = rawget(_G, "GearSetImproverDB")
-        -- single target, the mode the other player is scored in (the stages above left AoE on)
+        -- single target, the mode the other player is scored in (the stages above left AoE on); enchantments left
+        -- out of the scores, the default
         db.weightMode = "ST"
+        db.ignoreEnchants = true
         local ownSetup = OE:GetCurrentSetup()
         local ownScore = OE:EvaluateSetup(ownSetup)
         local ownSpec = SW:GetActiveSpecIndex()
@@ -2059,7 +2454,15 @@ local function run(locale, style)
             IS:OnInspectReady(other)
             IS:OnInspectReady(other)
         end)
-        setGlobal("GetInventoryItemLink", function(u, slot) return playerLink(u == "mouseover" and "player" or u, slot) end)
+        -- the other player's head carries an enchantment the player's has not: Arcanum of Focus, +8 spell damage
+        local function enchanted(link, enchantID)
+            return (link:gsub("item:(%d+):", function(id) return "item:" .. id .. ":" .. (enchantID or 2544) end, 1))
+        end
+        setGlobal("GetInventoryItemLink", function(u, slot)
+            local link = playerLink(u == "mouseover" and "player" or u, slot)
+            if u == "mouseover" and slot == INVSLOT_HEAD and link then return enchanted(link) end
+            return link
+        end)
         setGlobal("GetInventoryItemID", function(u, slot) return playerID(u == "mouseover" and "player" or u, slot) end)
         -- the inspected talents: the mage tree's three groups, most points in the tree of the player's spec number
         local ranks = { [1] = 5, [2] = 0, [3] = 3 }
@@ -2140,9 +2543,80 @@ local function run(locale, style)
             if type(r.score) ~= "number" or not shown():find(string.format("%.1f", r.score), 1, true) then
                 problem("the tooltip does not show the score " .. tostring(r.score) .. ":\n" .. shown())
             end
+            -- its colour: by the mage spec's own scale
+            local SC = GSI_ScoreColor
+            local scale = SC:GetScale("MAGE", r.spec, SW:ResolveActiveMode("MAGE", r.spec, "ST"))
+            if not (scale and r.quality == SC:Quality(r.score, scale) and r.color) then
+                problem("the other player's score has quality " .. tostring(r.quality))
+            end
             if lines ~= 1 then problem("the tooltip has " .. lines .. " GSI lines, not one:\n" .. shown()) end
             -- the same gear is worth something else to a warrior, who wants its Strength
             if r.score == ownScore then problem("the mage's gear was scored with the warrior's weights") end
+            -- one rule for enchantments: the head's counts in neither player's score with "Ignore item enchants"
+            -- on, and in both with it off
+            local who = { class = "MAGE", level = 60, race = "Gnome", raceName = "Gnome", spec = r.spec,
+                talents = GSI_TalentIntegration:ReadInspectSnapshot("MAGE") }
+            local mode = SW:ResolveActiveMode("MAGE", r.spec, "ST")
+            local worn, bare = {}, {}
+            for _, slot in ipairs(CD.EQUIP_SLOTS) do
+                local link = GetInventoryItemLink("mouseover", slot)
+                if link then
+                    worn[slot] = { link = link, source = "inspect", slot = slot }
+                    bare[slot] = { link = playerLink("player", slot), source = "inspect", slot = slot }
+                end
+            end
+            local withEnchant = OE:EvaluateFor(who, worn, r.spec, mode)
+            local without = OE:EvaluateFor(who, bare, r.spec, mode)
+            if math.abs(withEnchant - r.score) > 0.01 then
+                problem(string.format("the tooltip's score %.2f is not the worn gear's %.2f", r.score, withEnchant))
+            end
+            if withEnchant ~= without then
+                problem(string.format("the other player's enchantment counted with \"Ignore item enchants\" on: "
+                    .. "%.2f with it, %.2f without", withEnchant, without))
+            end
+            local ownEnchanted = {}
+            for slot, item in pairs(ownSetup) do ownEnchanted[slot] = item end
+            local head = ownSetup[INVSLOT_HEAD]
+            if head then
+                local copy = {}
+                for k, v in pairs(head) do copy[k] = v end
+                copy.link = enchanted(head.link, 1506) -- Arcanum of Voracity, +8 Strength
+                ownEnchanted[INVSLOT_HEAD] = copy
+            end
+            if OE:EvaluateSetup(ownEnchanted) ~= ownScore then
+                problem("the player's own enchantment counted with \"Ignore item enchants\" on")
+            end
+
+            -- off: both count, and the score kept from before is made again
+            db.ignoreEnchants = false
+            OE:ResetCache()
+            IS:ResetScores()
+            local counted = OE:EvaluateFor(who, worn, r.spec, mode)
+            if not (counted > without) then
+                problem(string.format("the other player's enchantment counts nothing: %.2f with it, %.2f without",
+                    counted, without))
+            end
+            if head and not (OE:EvaluateSetup(ownEnchanted) > OE:EvaluateSetup(ownSetup)) then
+                problem("the player's own enchantment counts nothing with \"Ignore item enchants\" off")
+            end
+            hover("Player-1-00000002")
+            runTimers()
+            r = IS:GetResult("Player-1-00000002")
+            if not (r and r.state == "done" and math.abs(r.score - counted) < 0.01) then
+                problem("the kept score did not follow the enchantment setting: " .. tostring(r and r.score))
+            end
+            -- the colour is of the gear without its enchantments, whether they count or not
+            local q = SC:OfSetup(worn, 1e6, r.spec, mode, who)
+            if not (r and r.quality == SC:Quality(without, scale) and q == r.quality) then
+                problem("the enchantments changed the score's colour: " .. tostring(r and r.quality) .. ", " .. tostring(q))
+            end
+            db.ignoreEnchants = true
+            OE:ResetCache()
+            IS:ResetScores()
+            hover("Player-1-00000002")
+            runTimers()
+            r = IS:GetResult("Player-1-00000002")
+            asked = 1
         end
         if OE:EvaluateSetup(ownSetup) ~= ownScore then problem("scoring another player changed the player's own score") end
         if CD:GetPlayerClass() ~= "WARRIOR" or SW:GetActiveSpecIndex() ~= ownSpec then
@@ -2191,6 +2665,7 @@ local function run(locale, style)
     for name, value in pairs(savedGlobals) do rawset(_G, name, value[1]) end
     for k, fn in pairs(savedTraits) do C_Traits[k] = fn end
     rawget(_G, "GearSetImproverDB").weightMode = savedMode
+    rawget(_G, "GearSetImproverDB").ignoreEnchants = savedIgnore
     GSI_OptimizationEngine:ResetCache()
 
     -- A druid (Features/SpecSets.lua, UI/UI_SpecCards.lua): Settings has the switch for the forms and the Sets page

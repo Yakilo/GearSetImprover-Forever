@@ -18,7 +18,7 @@ GSI_AddTranslations("zhCN", {
     ["Silent mode (no chat output)"] = "静默模式（不输出聊天信息）",
     ["SCORING"] = "评分",
     ["Ignore item enchants"] = "忽略物品附魔",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "评分和比较不计入附魔，物品只按自身属性评判。",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "评分不计入附魔，物品只按自身属性评判：物品鼠标提示和图标、GSI窗口以及其他玩家的装备评分均是如此。关闭后，以上各处都计入附魔。",
     ["Include situational effects"] = "计入情境效果",
     ["Ignore item level requirements"] = "忽略物品等级需求",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "高于你等级的物品视为可用：“背包最佳”及其装备按钮会提供它们，升级提示也会显示它们，无论比你的等级高多少。能否穿戴由游戏决定；被拒绝的物品会回到背包。鼠标提示和清理始终会对其进行比较。",
@@ -206,6 +206,9 @@ GSI_AddTranslations("zhCN", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "设置",
     ["GEAR SCORE"] = "装备评分",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "颜色表示该评分在你的专精中有多高，与物品品质一样从灰色到橙色。",
+    ["Best set of rare items"] = "精良物品最佳套装",
+    ["Best set of all gear"] = "全部装备最佳套装",
     ["OPTIMAL"] = "最优",
     ["Specialization"] = "专精",
     ["Mode"] = "模式",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("zhCN", {
     ["The whole set to get; a star puts an item on the list"] = "整套待获取装备；星标把物品加入心愿单",
     ["Where to get it"] = "获取途径",
     ["Each item's source and boss, the new raids included"] = "每件物品的来源和首领，包括新团队副本",
-    ["The best for each item, poisons and oils for each hand"] = "每件物品的最佳附魔，每只手的毒药和油",
     ["Simmed weights"] = "模拟权重",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "属性、饰品、套装和附魔来自最新模拟",
     ["Ratings on icons"] = "图标上的评分",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("zhCN", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "只显示可获得的",
     ["The other side's PvP gear and crafts you cannot use left out"] = "不含另一阵营的PvP装备和你无法使用的制造品",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("zhCN", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "所有属性",
+    ["All resistances"] = "所有抗性",
+    ["Weapon damage"] = "武器伤害",
+    ["Cannot be had yet: its raid is not open."] = "尚无法获得：其团队副本尚未开放。",
+    ["Click: close the list."] = "点击：关闭列表。",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "点击：显示此物品可用的所有附魔、护甲片和其他强化。",
+    ["Not open yet"] = "尚未开放",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "每件物品的最佳附魔；点击列出全部，包括护甲片",
 })

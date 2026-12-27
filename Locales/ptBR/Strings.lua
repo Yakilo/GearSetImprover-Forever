@@ -18,7 +18,7 @@ GSI_AddTranslations("ptBR", {
     ["Silent mode (no chat output)"] = "Modo silencioso (sem mensagens no bate-papo)",
     ["SCORING"] = "PONTUAÇÃO",
     ["Ignore item enchants"] = "Ignorar encantamentos dos itens",
-    ["Scores and comparisons leave enchants out, so an item is judged by itself."] = "As pontuações e comparações deixam os encantamentos de fora, então cada item é avaliado por si só.",
+    ["Scores leave enchants out, so an item is judged by itself: on item tooltips and icons, in GSI's window and in the score of another player's gear alike. Off, they count in all of these."] = "As pontuações deixam os encantamentos de fora, então cada item é avaliado por si só: nas dicas e nos ícones dos itens, na janela do GSI e também na pontuação do equipamento de outro jogador. Desativado, eles contam em todos esses lugares.",
     ["Include situational effects"] = "Incluir efeitos situacionais",
     ["Ignore item level requirements"] = "Ignorar requisitos de nível dos itens",
     ["Items above your level count as usable: Best in Bag and its Equip buttons offer them, and upgrade toasts show them however far above your level they are. The game decides whether one can be put on; an item it refuses goes back to the bag. Tooltips and Clean-up always compare them."] = "Itens acima do seu nível contam como utilizáveis: Melhor na Bolsa e seus botões Equipar os oferecem, e os alertas de melhoria os mostram, por mais acima do seu nível que estejam. O jogo decide se um item pode ser equipado; um item que ele recusar volta para a bolsa. As dicas de item e a Limpeza sempre os comparam.",
@@ -206,6 +206,9 @@ GSI_AddTranslations("ptBR", {
     ["WOW FOREVER"] = "WOW FOREVER",
     ["Settings"] = "Configurações",
     ["GEAR SCORE"] = "PONTUAÇÃO DE EQUIPAMENTO",
+    ["The color shows how high the score is for your spec, from gray to orange like item quality."] = "A cor mostra o quanto a pontuação é alta para a sua especialização, de cinza a laranja como a qualidade dos itens.",
+    ["Best set of rare items"] = "Melhor conjunto de itens raros",
+    ["Best set of all gear"] = "Melhor conjunto de todo o equipamento",
     ["OPTIMAL"] = "IDEAL",
     ["Specialization"] = "Especialização",
     ["Mode"] = "Modo",
@@ -1424,7 +1427,6 @@ GSI_AddTranslations("ptBR", {
     ["The whole set to get; a star puts an item on the list"] = "O conjunto inteiro a obter; uma estrela põe o item na lista",
     ["Where to get it"] = "Onde obter",
     ["Each item's source and boss, the new raids included"] = "Origem e chefe de cada item, incluindo as novas raides",
-    ["The best for each item, poisons and oils for each hand"] = "O melhor para cada item, venenos e óleos para cada mão",
     ["Simmed weights"] = "Pesos simulados",
     ["Stats, trinkets, sets and enchants from fresh sims"] = "Atributos, berloques, conjuntos e encantamentos de simulações novas",
     ["Ratings on icons"] = "Avaliação nos ícones",
@@ -1478,4 +1480,18 @@ GSI_AddTranslations("ptBR", {
     -- UI/UI_Modals.lua
     ["Only what you can get"] = "Só o que você pode obter",
     ["The other side's PvP gear and crafts you cannot use left out"] = "Sem o equipamento JxJ do outro lado nem criações que você não pode usar",
+})
+
+-- Added 2026-12-22
+GSI_AddTranslations("ptBR", {
+    -- UI/UI_Tab_Recs.lua
+    ["All stats"] = "Todos os atributos",
+    ["All resistances"] = "Todas as resistências",
+    ["Weapon damage"] = "Dano da arma",
+    ["Cannot be had yet: its raid is not open."] = "Ainda não disponível: a raide não está aberta.",
+    ["Click: close the list."] = "Clique: fechar a lista.",
+    ["Click: every enchantment, armor kit and other improvement for this item."] = "Clique: todos os encantamentos, kits de armadura e outras melhorias para este item.",
+    ["Not open yet"] = "Ainda não aberto",
+    -- UI/UI_Modals.lua
+    ["The best for each item; a click lists all, armor kits included"] = "O melhor para cada item; um clique mostra todos, com kits de armadura",
 })

@@ -6,6 +6,8 @@
 
 local INVSLOT_FINGER1  = _G.INVSLOT_FINGER1 or 11
 local INVSLOT_FINGER2  = _G.INVSLOT_FINGER2 or 12
+local INVSLOT_TRINKET1 = _G.INVSLOT_TRINKET1 or 13
+local INVSLOT_TRINKET2 = _G.INVSLOT_TRINKET2 or 14
 local INVSLOT_MAINHAND = _G.INVSLOT_MAINHAND or 16
 local INVSLOT_OFFHAND  = _G.INVSLOT_OFFHAND or 17
 
@@ -112,6 +114,10 @@ local function EnsureSetupSnapshot(specIndex, effectiveMode)
         end
     end
 
+    if equipmentChanged and GSI_ItemScore and GSI_ItemScore.ResetScores then
+        -- the items' own scores were made in the gear worn before
+        GSI_ItemScore:ResetScores()
+    end
     if equipmentChanged and GSI_OptimizationEngine and GSI_OptimizationEngine.ResetCache then
         -- Sync OptimizationEngine BaselineCapCache if an equipment swap occurred silently
         GSI_OptimizationEngine:ResetCache()
@@ -158,9 +164,15 @@ end
 -- ------------------------------------------------------------
 -- An Equipment Manager set as a setup, so a tooltip line for another spec
 -- can compare the item with that spec's own gear instead of what is worn.
--- Slots the set ignores keep the worn item. Each set item is looked up by its
--- item ID: worn first, then the bags, then the bank as last seen, else its
--- plain link.
+-- Slots the set ignores, holds nothing in, or holds an item the player no
+-- longer has in, keep the worn item: a set saved before the player had a
+-- weapon, a cloak or rings, or before a belt was sold, would otherwise make
+-- every item for those slots look better by its whole score, or by more than
+-- it is. A worn item the set already holds in another slot (a ring moved to
+-- the other finger) is not counted twice. Each set item is looked up by its
+-- item ID: worn first, then the bags, then the bank as last seen; found
+-- nowhere, it is missing once the bank has been seen, else its plain link
+-- stands for it.
 -- Made anew for every comparison, so it holds the set's items where they
 -- are now; only the bank's links are remembered (below), as the bank cannot
 -- be read while it is closed.
@@ -299,6 +311,14 @@ function GSI_CompareEngine:GetEquipmentSetItemLink(location, itemID)
     end
 end
 
+-- Whether the Equipment Manager places a set item in the bank (read while the bank is closed: its link is
+-- not, but the place is)
+local function LocationInBank(location)
+    if type(location) ~= "number" or location <= 1 or not EquipmentManager_GetLocationData then return false end
+    local ok, data = pcall(EquipmentManager_GetLocationData, location)
+    return ok and type(data) == "table" and data.isBank == true
+end
+
 local function BuildSetSetup(setID)
     local CE = C_EquipmentSet
     local ids, locations = GSI_CompareEngine:GetEquipmentSetItems(setID)
@@ -322,12 +342,14 @@ local function BuildSetSetup(setID)
     end
     local bagByID = nil
     local setup = {}
+    local open, setItemIDs = {}, {}
     for _, slotID in ipairs(equipSlots) do
         local id = ids[slotID]
         local link = nil
-        if ignored[slotID] then
-            link = worn[slotID]
-        elseif type(id) == "number" and id > 1 then
+        if ignored[slotID] or not (type(id) == "number" and id > 1) then
+            open[#open + 1] = slotID
+        else
+            setItemIDs[id] = true
             link = GSI_CompareEngine:GetEquipmentSetItemLink(locations[slotID], id)
             if not link and GetInventoryItemID and GetInventoryItemID("player", slotID) == id then
                 link = worn[slotID]
@@ -337,21 +359,91 @@ local function BuildSetSetup(setID)
                 bagByID = bagByID or IndexBagLinksByID()
                 link = bagByID[id]
             end
+            local missing = false
             if not link then
                 local bank = BankLinks()
                 link = bank and bank[id]
+                -- not worn, not in the bags and not in the bank as last seen: the player no longer has it
+                -- (sold, destroyed), unless the Equipment Manager places it in the bank
+                missing = (not link) and bank ~= nil and not LocationInBank(locations[slotID])
             end
-            link = link or select(2, GetItemInfo(id)) or ("item:" .. id)
+            if missing then
+                open[#open + 1] = slotID
+            else
+                link = link or select(2, GetItemInfo(id)) or ("item:" .. id)
+            end
         end
         if link then
+            setup[slotID] = { link = link, source = "equipped", slot = slotID }
+        end
+    end
+    for _, slotID in ipairs(open) do
+        local link = worn[slotID]
+        local id = link and tonumber(link:match("item:(%d+)"))
+        if link and not (id and setItemIDs[id]) then
             setup[slotID] = { link = link, source = "equipped", slot = slotID }
         end
     end
     return setup
 end
 
+-- The slots whose items can trade places are weighed as one: the rings, the
+-- trinkets and the two hands (a two-hander against a one-hander and an
+-- off-hand). Every other slot alone.
+local PAIR_LEAD = {
+    [INVSLOT_FINGER2] = INVSLOT_FINGER1,
+    [INVSLOT_TRINKET2] = INVSLOT_TRINKET1,
+    [INVSLOT_OFFHAND] = INVSLOT_MAINHAND,
+}
+
+-- The set of the spec played, brought up to the gear worn: a set falls behind
+-- when the player puts on better gear without saving it again, and an item was
+-- then compared with the set's older one (a new belt with the belt of twenty
+-- levels ago). Each slot, or pair of slots, takes what is worn there when that
+-- scores the setup higher; a set item stronger than the one worn (a riding
+-- trinket or a fishing pole on for a while) stays. Returns the setup's score.
+local function TakeStrongerWorn(setup, base, specIndex, effectiveMode)
+    if not GetInventoryItemLink then return base end
+    local equipSlots = (GSI_OptimizationEngine and GSI_OptimizationEngine.EQUIP_SLOTS)
+                    or (GSI_ClassicData and GSI_ClassicData.EQUIP_SLOTS)
+                    or DEFAULT_EQUIP_SLOTS
+    local groups, order = {}, {}
+    for _, slotID in ipairs(equipSlots) do
+        local lead = PAIR_LEAD[slotID] or slotID
+        if not groups[lead] then
+            groups[lead] = {}
+            order[#order + 1] = lead
+        end
+        table.insert(groups[lead], slotID)
+    end
+    for _, lead in ipairs(order) do
+        local group = groups[lead]
+        local worn, differs = {}, false
+        for i, slotID in ipairs(group) do
+            worn[i] = GetInventoryItemLink("player", slotID)
+            if worn[i] ~= (setup[slotID] and setup[slotID].link) then differs = true end
+        end
+        if differs then
+            local saved = {}
+            for i, slotID in ipairs(group) do
+                saved[i] = setup[slotID]
+                setup[slotID] = worn[i] and { link = worn[i], source = "equipped", slot = slotID } or nil
+            end
+            local score, complete = EvaluateSetupFull(setup, specIndex, effectiveMode)
+            if complete and score > base + 1e-6 then
+                base = score
+            else
+                for i, slotID in ipairs(group) do setup[slotID] = saved[i] end
+            end
+        end
+    end
+    return base
+end
+
 -- Returns the set's setup and its score for specIndex / mode (nil when the
--- set does not exist).
+-- set does not exist). A slot the set cannot fill (ignored, saved empty, an
+-- item the player no longer has) keeps the item worn, as putting the set on
+-- leaves it; the spec played takes the stronger of its set and the gear worn.
 function GSI_CompareEngine:GetSetSetup(setName, specIndex, overrideMode)
     if not setName or not (C_EquipmentSet and C_EquipmentSet.GetEquipmentSetID and C_EquipmentSet.GetItemIDs) then
         return nil
@@ -364,6 +456,10 @@ function GSI_CompareEngine:GetSetSetup(setName, specIndex, overrideMode)
     -- complete is false while a set item has no data yet (in the bank, not seen this session): ItemData.lua
     -- asks the client for it and draws open tooltips anew when it arrives
     local base, complete = EvaluateSetupFull(setup, specIndex, effectiveMode)
+    local active = GSI_StatWeights and GSI_StatWeights.GetActiveSpecIndex and GSI_StatWeights:GetActiveSpecIndex()
+    if complete and specIndex == active then
+        base = TakeStrongerWorn(setup, base, specIndex, effectiveMode)
+    end
     return setup, base, complete
 end
 
@@ -526,6 +622,11 @@ local function BestPairScore(setupObjs, partnerSlot, itemLink, class, specIndex,
     return best
 end
 
+-- An item's own score in the gear it is compared in: a saved set's (setup), or the gear worn (nil)
+local function ScoreIn(setup, link, specIndex, effectiveMode, slotID)
+    return GSI_ItemScore and GSI_ItemScore:CalculateIn(setup, link, specIndex, nil, effectiveMode, slotID)
+end
+
 -- Compares itemLink against the best replacement slot in currentSetupObjs (or player's equipped gear).
 -- Returns: bestEquippedLink, bestEquippedScore, bestNewScore, finalDelta, isUpgrade, bestSlotID, isLevelTooHigh, minLevel,
 -- baseComplete. baseComplete is false when the gear compared with (the worn gear's score worked out here, or
@@ -569,7 +670,7 @@ function GSI_CompareEngine:Compare(itemLink, currentSetupObjs, baseFullScore, ov
     local specIndex = overrideSpecIndex or (GSI_StatWeights and GSI_StatWeights.GetActiveSpecIndex and GSI_StatWeights:GetActiveSpecIndex()) or 1
     local effectiveMode = ResolveEffectiveMode(class, specIndex, overrideMode)
 
-    local newScore = GSI_ItemScore and GSI_ItemScore:Calculate(itemLink, specIndex, nil, effectiveMode, defaultSlot)
+    local newScore = ScoreIn(currentSetupObjs, itemLink, specIndex, effectiveMode, defaultSlot)
     if not newScore then
         return nil, nil, nil, nil, nil
     end
@@ -613,7 +714,7 @@ function GSI_CompareEngine:Compare(itemLink, currentSetupObjs, baseFullScore, ov
         local eqLink = oldObj and oldObj.link
         local eqScore = 0
         if eqLink then
-            eqScore = (GSI_ItemScore and GSI_ItemScore:Calculate(eqLink, specIndex, nil, effectiveMode, slotID)) or 0
+            eqScore = ScoreIn(currentSetupObjs, eqLink, specIndex, effectiveMode, slotID) or 0
         end
 
         local savedOH = nil
@@ -638,7 +739,7 @@ function GSI_CompareEngine:Compare(itemLink, currentSetupObjs, baseFullScore, ov
         if slotID == INVSLOT_MAINHAND and equipLoc == "INVTYPE_2HWEAPON" then
             savedOH = setupObjs[INVSLOT_OFFHAND]
             if savedOH and savedOH.link then
-                eqScore = eqScore + ((GSI_ItemScore and GSI_ItemScore:Calculate(savedOH.link, specIndex, nil, effectiveMode, INVSLOT_OFFHAND)) or 0)
+                eqScore = eqScore + (ScoreIn(currentSetupObjs, savedOH.link, specIndex, effectiveMode, INVSLOT_OFFHAND) or 0)
                 if not eqLink then
                     eqLink = savedOH.link
                 end
@@ -648,7 +749,7 @@ function GSI_CompareEngine:Compare(itemLink, currentSetupObjs, baseFullScore, ov
             if mhLoc == "INVTYPE_2HWEAPON" then
                 savedMH = setupObjs[INVSLOT_MAINHAND]
                 if savedMH and savedMH.link then
-                    eqScore = eqScore + ((GSI_ItemScore and GSI_ItemScore:Calculate(savedMH.link, specIndex, nil, effectiveMode, INVSLOT_MAINHAND)) or 0)
+                    eqScore = eqScore + (ScoreIn(currentSetupObjs, savedMH.link, specIndex, effectiveMode, INVSLOT_MAINHAND) or 0)
                     if not eqLink then
                         eqLink = savedMH.link
                     end
@@ -695,24 +796,28 @@ function GSI_CompareEngine:Compare(itemLink, currentSetupObjs, baseFullScore, ov
             if slotID == defaultSlot then
                 bestNewScore = newScore
             else
-                bestNewScore = (GSI_ItemScore and GSI_ItemScore:Calculate(itemLink, specIndex, nil, effectiveMode, slotID)) or newScore
+                bestNewScore = ScoreIn(currentSetupObjs, itemLink, specIndex, effectiveMode, slotID) or newScore
             end
         end
     end
 
-    if equipLoc == "INVTYPE_FINGER" then
-        -- Compare against the weaker ring (or empty slot) first so ties replace the weaker slot
-        local obj1 = setupObjs[INVSLOT_FINGER1]
-        local obj2 = setupObjs[INVSLOT_FINGER2]
-        local sc1 = (obj1 and obj1.link) and ((GSI_ItemScore and GSI_ItemScore:Calculate(obj1.link, specIndex, nil, effectiveMode, INVSLOT_FINGER1)) or 0) or -1
-        local sc2 = (obj2 and obj2.link) and ((GSI_ItemScore and GSI_ItemScore:Calculate(obj2.link, specIndex, nil, effectiveMode, INVSLOT_FINGER2)) or 0) or -1
+    if equipLoc == "INVTYPE_FINGER" or equipLoc == "INVTYPE_TRINKET" then
+        -- Compare against the weaker ring or trinket (or empty slot) first so ties replace the weaker slot
+        local slot1, slot2 = INVSLOT_FINGER1, INVSLOT_FINGER2
+        if equipLoc == "INVTYPE_TRINKET" then
+            slot1, slot2 = INVSLOT_TRINKET1, INVSLOT_TRINKET2
+        end
+        local obj1 = setupObjs[slot1]
+        local obj2 = setupObjs[slot2]
+        local sc1 = (obj1 and obj1.link) and (ScoreIn(currentSetupObjs, obj1.link, specIndex, effectiveMode, slot1) or 0) or -1
+        local sc2 = (obj2 and obj2.link) and (ScoreIn(currentSetupObjs, obj2.link, specIndex, effectiveMode, slot2) or 0) or -1
 
         if sc1 <= sc2 then
-            TestReplacement(INVSLOT_FINGER1)
-            TestReplacement(INVSLOT_FINGER2)
+            TestReplacement(slot1)
+            TestReplacement(slot2)
         else
-            TestReplacement(INVSLOT_FINGER2)
-            TestReplacement(INVSLOT_FINGER1)
+            TestReplacement(slot2)
+            TestReplacement(slot1)
         end
     elseif equipLoc == "INVTYPE_WEAPON" then
         TestReplacement(INVSLOT_MAINHAND)

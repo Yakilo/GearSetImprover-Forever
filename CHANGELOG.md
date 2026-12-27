@@ -1,3 +1,26 @@
+# GearSetImprover Forever v2.7.2
+
+### Each Spec Compared With Its Own Talents And Set
+
+* **The same answer whatever you wear:** a tooltip line that compares an item with a spec's set counts the hit, defense, expertise, weapon skill, set bonuses and weapon type of **that set**. Before, the item itself was scored in the gear you had on: a cat's legs with hit looked like an upgrade while you wore healing gear, and a loss once the cat set was on.
+* **Talents of the spec's own group:** with two talent groups, the hit, defense and expertise from talents come from the group that plays the spec, not the one active now. The "assumes talent" notes on tooltips follow it too.
+* **Nature's Reach for every druid:** its 2/4% hit counts for Cat, Bear and Restoration, not only for Balance, so hit above the cap is no longer overrated for them.
+* **Anticipation** of warriors and paladins counts toward the defense cap of the spec that has it.
+
+### Russian Names On An English Client
+
+* **No more empty boxes:** a set named in Russian shows its letters whatever the client's language and font, and tooltip lines GSI draws bold keep the letters of every alphabet for the game's own texts after them.
+
+### Trinkets Compared With Both Worn
+
+* **The second trinket counts:** a trinket is compared with both trinkets you wear, as a ring is with both rings, and goes where it adds most: in the weaker one's place, or in an empty slot, where it adds its whole score. Before, it was compared with the first trinket only, so an upgrade over the second one could show as a loss. This holds for the tooltip, *Gear to get*, the upgrade notices, the bag arrows and *Clean-up*.
+* **Every enchantment for an item:** click a row of *Gear to get -> Enchants* to list everything that goes on that item: enchantments, leatherworkers' armor kits, scopes, spikes, arcanums and mantles, oils, stones and poisons, each with what it gives, what it adds to your score, its price and its source. Those the score has nothing for (faster boots, mining) are there too, and those of raids that are not open yet, marked so.
+* **The best armor kit and scope were hidden:** *Wild Leather Armor Kit* and *SAF-T Ultra Precision Scope* ask for level 60, but GSI took their item level, 65, for it until the client had loaded them. The other armor kits and scopes now show from the level they really ask for, and armor kits only for items of the level they can go on.
+* **One rule for enchants:** every score GSI shows treats enchants alike: item tooltips and icons, the total in the window and the score of another player's gear on their tooltip. *Ignore item enchants* (*Settings -> General*) leaves them out of all of these, or counts them in all of these when off.
+* **The score's color:** the total in the window, on the minimap button and side tab, and on another player's tooltip is colored like item quality, gray to orange, by how high it is **for the spec**. Purple starts where the spec's best set of rare items ends, orange near the best set there is. Scores of two specs cannot be compared by the number; the color can. Your own weights have no color.
+
+---
+
 # GearSetImprover Forever v2.7.1
 
 ### Melee & Ranged Hit Cap Fix (8%)

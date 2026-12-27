@@ -12,9 +12,9 @@
 ## Notes-zhCN: 属性权重、背包最佳装备、升级提示、宏与清理 - WoW: Forever 1.60.1
 ## Notes-zhTW: 屬性權重、背包最佳裝備、升級提示、巨集與清理 - WoW: Forever 1.60.1
 ## Author: GSI Team
-## Version: 2.7.1
+## Version: 2.7.2
 ## X-Curse-Project-ID: 1711424
-## SavedVariables: GearSetImproverDB, GearSetImproverLog
+## SavedVariables: GearSetImproverDB, GearSetImproverLog, LibDanpielUIDB
 ## IconTexture: Interface\AddOns\GearSetImprover\Textures\icon.png
 ## AddonCompartmentFunc: GearSetImprover_OnAddonCompartmentClick
 ## OptionalDeps: Ace3, EllesmereUI, simple-disenchant-tooltip, Blackthornes_TS, TradeSkillMaster, Auctionizer, Auctionator, LibForeverLoot
@@ -49,6 +49,7 @@ Libs\LibForeverTrinketData-1.0\Data\Locales\Trinkets_ruRU.lua [AllowLoadTextLoca
 Libs\LibForeverTrinketData-1.0\Data\Locales\Trinkets_zhCN.lua [AllowLoadTextLocale zhCN]
 Libs\LibForeverTrinketData-1.0\Data\Locales\Trinkets_zhTW.lua [AllowLoadTextLocale zhTW]
 Libs\LibForeverLoot\lib.xml
+Libs\LibDanpielUI\LibDanpielUI.lua
 
 # Translations of the addon's own texts
 Locales\Locales.lua
@@ -85,6 +86,7 @@ Weights\Profiles_Cloth.lua
 Weights\Profiles_Sim.lua
 Core\ClassicData.lua
 Weights\RaceBonus.lua
+Weights\ScoreScale.lua
 Core\TalentIntegration.lua
 Scoring\StatWeights.lua
 Scoring\EnchantBonus.lua
@@ -96,6 +98,7 @@ Scoring\TooltipScanner.lua
 Scoring\CapMath.lua
 Scoring\ItemScore.lua
 Scoring\OptimizationEngine.lua
+Scoring\ScoreColor.lua
 Scoring\CompareEngine.lua
 Scoring\SetPlanner.lua
 Scoring\EnchantAdvisor.lua
@@ -114,6 +117,7 @@ UI\UI_Tab_Macros.lua
 Features\JunkTab.lua
 UI\UI_Modals.lua
 UI\UI_Tab_Settings.lua
+UI\UI_SharedSettings.lua
 Features\SideTab.lua
 Features\MerchantOverlay.lua
 Features\MinimapButton.lua
