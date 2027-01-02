@@ -10,47 +10,47 @@
 
 GSI_Config = GSI_Config or {}
 GSI_Config.SimWeights = {
-    meta = { wowsims = "040b06b0b326918a2d4a56c27eac76af365ae420", wowsimsDate = "2026-12-27", date = "2026-12-27", run = "52141288431", epCi = 0.05 },
+    meta = { wowsims = "fb460a021b48202a5b5b37a6dcc11fced715285a", wowsimsDate = "2027-01-02", date = "2027-01-02", run = "53298511401", epCi = 0.05 },
     profiles = {
-        ["krieger_waffen"] = { -- Arms: DPS 655.85
-            weights = { Strength = 1.00, Agility = 0.75, AttackPower = 0.45, Crit = 14.17, Haste = 4.81, ArmorPenetration = 0.18, WeaponDamage = 7.65, WeaponDamageOH = 0.00, WeaponSkill = 7.13 },
+        ["krieger_waffen"] = { -- Arms: DPS 654.45
+            weights = { Strength = 1.00, Agility = 0.75, AttackPower = 0.45, Crit = 14.04, Haste = 4.83, ArmorPenetration = 0.18, WeaponDamage = 7.65, WeaponDamageOH = 0.00, WeaponSkill = 7.13 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 5.82 }, { 8.0, 0.00 } }, Hit = { { 0.0, 17.76 }, { 1.0, 17.03 }, { 11.0, 0.14 } } },
+            points = { AvoidanceReduction = { { 0.0, 5.81 }, { 8.0, 0.00 } }, Hit = { { 0.0, 17.75 }, { 1.0, 17.03 }, { 11.0, 0.17 } } },
         },
-        ["krieger_furor"] = { -- Fury: DPS 548.48
-            weights = { Strength = 1.00, Agility = 0.87, AttackPower = 0.45, Crit = 15.77, Haste = 6.11, ArmorPenetration = 0.15, WeaponDamage = 4.08, WeaponDamageOH = 1.85, WeaponSkill = 6.13 },
+        ["krieger_furor"] = { -- Fury: DPS 546.61
+            weights = { Strength = 1.00, Agility = 0.87, AttackPower = 0.45, Crit = 15.68, Haste = 6.11, ArmorPenetration = 0.15, WeaponDamage = 4.08, WeaponDamageOH = 1.85, WeaponSkill = 6.14 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 8.03 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.31 }, { 1.0, 15.18 }, { 11.0, 6.25 } } },
+            points = { AvoidanceReduction = { { 0.0, 8.07 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.31 }, { 1.0, 15.18 }, { 11.0, 6.28 } } },
         },
-        ["krieger_schutz_threat"] = { -- Protection Warrior (threat): TPS 1251.53
-            weights = { Strength = 1.00, Agility = 0.31, AttackPower = 0.44, Crit = 9.19, Haste = 3.35, ArmorPenetration = 0.15, WeaponDamage = 2.15, WeaponSkill = 5.86 },
+        ["krieger_schutz_threat"] = { -- Protection Warrior (threat): TPS 1251.09
+            weights = { Strength = 1.00, Agility = 0.31, AttackPower = 0.44, Crit = 9.15, Haste = 3.34, ArmorPenetration = 0.15, WeaponDamage = 2.15, WeaponSkill = 5.85 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 30.17 }, { 8.0, 11.90 } }, Hit = { { 0.0, 16.55 }, { 1.0, 16.31 }, { 11.0, 0.41 } } },
+            points = { AvoidanceReduction = { { 0.0, 30.18 }, { 8.0, 11.92 } }, Hit = { { 0.0, 16.54 }, { 1.0, 16.28 }, { 11.0, 0.37 } } },
         },
-        ["paladin_schutz_threat"] = { -- Protection Paladin (threat): TPS 1734.41
-            weights = { Strength = 1.00, Agility = 0.59, AttackPower = 0.46, SpellPower = 1.95, HealingPower = 0.65, HolySpellPower = 1.95, Crit = 22.43, Haste = 13.38, ArmorPenetration = 0.06, WeaponDamage = 5.83, WeaponSkill = 8.06 },
+        ["paladin_schutz_threat"] = { -- Protection Paladin (threat): TPS 1782.38
+            weights = { Strength = 1.00, Agility = 0.56, AttackPower = 0.46, SpellPower = 1.82, HealingPower = 0.61, HolySpellPower = 1.82, Crit = 21.14, Haste = 11.35, ArmorPenetration = 0.08, WeaponDamage = 6.02, WeaponSkill = 6.82 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 48.23 }, { 4.3, 44.02 }, { 12.3, 18.86 } }, Hit = { { 4.0, 45.20 }, { 9.0, 15.36 }, { 19.0, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 48.74 }, { 6.8, 19.38 }, { 14.8, 0.00 } }, Hit = { { 4.0, 43.79 }, { 9.3, 15.02 }, { 19.3, 0.00 } } },
         },
-        ["paladin_vergeltung"] = { -- Retribution: DPS 1087.97
-            weights = { Strength = 1.00, Agility = 0.70, Intellect = 0.44, AttackPower = 0.40, SpellPower = 0.59, HealingPower = 0.20, HolySpellPower = 0.59, Crit = 13.57, Haste = 12.35, ArmorPenetration = 0.10, SpellPenetration = 0.07, MP5 = 0.01, WeaponDamage = 5.69, WeaponSkill = 5.79 },
+        ["paladin_vergeltung"] = { -- Retribution: DPS 1087.94
+            weights = { Strength = 1.00, Agility = 0.70, Intellect = 0.44, AttackPower = 0.40, SpellPower = 0.59, HealingPower = 0.20, HolySpellPower = 0.59, Crit = 13.57, Haste = 12.36, ArmorPenetration = 0.10, SpellPenetration = 0.07, MP5 = 0.01, WeaponDamage = 5.69, WeaponSkill = 5.79 },
             spellHit = false,
             points = { AvoidanceReduction = { { 0.0, 22.62 }, { 6.6, 0.00 }, { 14.6, 0.00 } }, Hit = { { 4.0, 28.01 }, { 9.4, 1.90 }, { 19.4, 0.00 } } },
         },
-        ["j_ger_tierherrschaft"] = { -- Beast Mastery: DPS 1086.37
-            weights = { Strength = 0.00, Agility = 1.00, Intellect = 0.37, AttackPower = 0.00, RangedAttackPower = 0.33, Crit = 12.79, Haste = 11.24, ArmorPenetration = 0.12, MP5 = 0.00, WeaponDamage = 0.41, RangedDPS = 3.05 },
+        ["j_ger_tierherrschaft"] = { -- Beast Mastery: DPS 1083.18
+            weights = { Strength = 0.00, Agility = 1.00, Intellect = 0.38, AttackPower = 0.00, RangedAttackPower = 0.34, Crit = 12.77, Haste = 11.54, ArmorPenetration = 0.12, MP5 = 0.00, WeaponDamage = 0.42, RangedDPS = 3.11 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 4.42 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.26 }, { 7.9, 1.85 }, { 17.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 4.15 }, { 8.0, 0.00 } }, Hit = { { 0.0, 14.99 }, { 7.9, 1.72 }, { 17.9, 0.00 } } },
         },
-        ["j_ger_treffsicherheit"] = { -- Marksmanship: DPS 1121.62
-            weights = { Strength = 0.00, Agility = 1.00, Intellect = 0.37, AttackPower = 0.00, RangedAttackPower = 0.34, Crit = 12.64, Haste = 11.28, ArmorPenetration = 0.13, MP5 = 0.00, WeaponDamage = 0.00, RangedDPS = 3.28 },
+        ["j_ger_treffsicherheit"] = { -- Marksmanship: DPS 1117.68
+            weights = { Strength = 0.00, Agility = 1.00, Intellect = 0.38, AttackPower = 0.00, RangedAttackPower = 0.34, Crit = 12.57, Haste = 11.59, ArmorPenetration = 0.13, MP5 = 0.00, WeaponDamage = 0.00, RangedDPS = 3.31 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 2.01 }, { 8.0, 0.00 } }, Hit = { { 0.0, 14.85 }, { 7.9, 2.15 }, { 17.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 1.94 }, { 8.0, 0.00 } }, Hit = { { 0.0, 14.92 }, { 7.9, 1.43 }, { 17.9, 0.00 } } },
         },
-        ["j_ger_ueberleben"] = { -- Survival (melee): DPS 1141.30
-            weights = { Strength = 0.40, Agility = 1.00, Intellect = 0.62, AttackPower = 0.37, RangedAttackPower = 0.13, Crit = 15.93, Haste = 11.55, ArmorPenetration = 0.17, MP5 = 0.07, WeaponDamage = 4.59, WeaponDamageOH = 1.18, RangedDPS = 0.35, WeaponSkill = 5.02 },
+        ["j_ger_ueberleben"] = { -- Survival (melee): DPS 1137.34
+            weights = { Strength = 0.41, Agility = 1.00, Intellect = 0.62, AttackPower = 0.37, RangedAttackPower = 0.14, Crit = 16.08, Haste = 11.77, ArmorPenetration = 0.17, MP5 = 0.08, WeaponDamage = 4.63, WeaponDamageOH = 1.19, RangedDPS = 0.36, WeaponSkill = 5.02 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 2.0, 19.27 }, { 4.1, 19.16 }, { 12.1, 0.00 } }, Hit = { { 3.0, 26.05 }, { 11.2, 10.15 }, { 21.2, 6.14 } } },
+            points = { AvoidanceReduction = { { 2.0, 20.10 }, { 4.1, 19.28 }, { 12.1, 0.00 } }, Hit = { { 3.0, 26.48 }, { 11.2, 9.56 }, { 21.2, 6.42 } } },
         },
         ["schurke_meucheln"] = { -- Assassination: DPS 1016.37
             weights = { Strength = 0.56, Agility = 1.00, AttackPower = 0.51, Crit = 14.63, Haste = 5.54, ArmorPenetration = 0.22, SpellPenetration = 0.34, WeaponDamage = 3.55, WeaponDamageOH = 1.33, WeaponSkill = 5.60 },
@@ -67,178 +67,178 @@ GSI_Config.SimWeights = {
             spellHit = false,
             points = { AvoidanceReduction = { { 0.0, 9.79 }, { 8.0, 0.00 } }, Hit = { { 5.0, 17.07 }, { 14.3, 7.51 }, { 24.3, 5.92 } } },
         },
-        ["priester_schatten"] = { -- Shadow: DPS 1032.42
-            weights = { Intellect = 0.26, Spirit = 0.00, SpellPower = 1.00, HealingPower = 0.33, HolySpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 13.87, Haste = 0.00, SpellPenetration = 2.50, MP5 = 0.00, Mana = 0.00 },
+        ["priester_schatten"] = { -- Shadow: DPS 1033.10
+            weights = { Intellect = 0.26, Spirit = 0.00, SpellPower = 1.00, HealingPower = 0.33, HolySpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 13.85, Haste = 0.00, SpellPenetration = 2.53, MP5 = 0.00, Mana = 0.00 },
             spellHit = true,
-            points = { Hit = { { 5.0, 12.74 }, { 13.2, 7.10 }, { 23.2, 0.00 } } },
+            points = { Hit = { { 5.0, 12.70 }, { 13.2, 7.32 }, { 23.2, 0.00 } } },
         },
         ["priester_disziplin_dps"] = { -- Discipline DPS (Smite): DPS 363.94
             weights = { Intellect = 0.84, Spirit = 0.54, SpellPower = 1.00, HealingPower = 0.33, HolySpellPower = 0.81, ShadowSpellPower = 0.19, Crit = 4.45, Haste = 3.23, SpellPenetration = 0.04, MP5 = 1.47, Mana = 0.01 },
             spellHit = true,
             points = { Hit = { { 18.0, 4.04 }, { 28.0, 1.83 } } },
         },
-        ["schamane_elementar"] = { -- Elemental: DPS 1004.46
-            weights = { Intellect = 0.25, Spirit = 0.06, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.11, NatureSpellPower = 0.89, Crit = 9.88, Haste = 9.00, SpellPenetration = 2.15, MP5 = 0.18 },
+        ["schamane_elementar"] = { -- Elemental: DPS 1003.19
+            weights = { Intellect = 0.18, Spirit = 0.02, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.11, NatureSpellPower = 0.89, Crit = 9.10, Haste = 14.11, SpellPenetration = 2.13, MP5 = 0.10 },
             spellHit = true,
-            points = { Hit = { { 5.0, 17.87 }, { 16.9, 1.87 }, { 26.9, 0.00 } } },
+            points = { Hit = { { 5.0, 17.04 }, { 16.9, 1.25 }, { 26.9, 0.00 } } },
         },
-        ["schamane_verstaerker"] = { -- Enhancement: DPS 1117.41
-            weights = { Strength = 1.00, Agility = 0.72, Intellect = 1.06, AttackPower = 0.45, SpellPower = 0.67, HealingPower = 0.22, NatureSpellPower = 0.44, Crit = 19.96, Haste = 11.73, ArmorPenetration = 0.19, SpellPenetration = 2.09, MP5 = 0.21, WeaponDamage = 6.48, WeaponDamageOH = 0.00, WeaponSkill = 14.71 },
+        ["schamane_verstaerker"] = { -- Enhancement: DPS 1142.32
+            weights = { Strength = 1.00, Agility = 0.72, Intellect = 1.07, AttackPower = 0.45, SpellPower = 0.65, HealingPower = 0.22, NatureSpellPower = 0.43, Crit = 19.84, Haste = 12.39, ArmorPenetration = 0.20, SpellPenetration = 1.59, MP5 = 0.24, WeaponDamage = 6.48, WeaponDamageOH = 0.00, WeaponSkill = 9.83 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 25.60 }, { 3.9, 24.78 }, { 11.9, 0.00 } }, Hit = { { 1.0, 38.17 }, { 6.9, 36.51 }, { 16.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 26.23 }, { 4.1, 25.32 }, { 12.1, 0.00 } }, Hit = { { 1.0, 37.74 }, { 8.0, 0.00 }, { 18.0, 0.00 } } },
         },
-        ["magier_arkan"] = { -- Arcane: DPS 965.47
-            weights = { Intellect = 1.02, Spirit = 0.34, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.89, FireSpellPower = 0.11, FrostSpellPower = 0.00, Crit = 11.96, Haste = 9.34, SpellPenetration = 2.79, MP5 = 0.44, Mana = 0.05 },
+        ["magier_arkan"] = { -- Arcane: DPS 965.77
+            weights = { Intellect = 1.03, Spirit = 0.35, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.89, FireSpellPower = 0.11, FrostSpellPower = 0.00, Crit = 11.92, Haste = 9.17, SpellPenetration = 2.79, MP5 = 0.46, Mana = 0.04 },
             spellHit = true,
-            points = { Hit = { { 7.0, 19.02 }, { 17.1, 0.00 }, { 27.1, 0.00 } } },
+            points = { Hit = { { 7.0, 18.92 }, { 17.1, 0.00 }, { 27.1, 0.00 } } },
         },
-        ["magier_feuer"] = { -- Fire: DPS 1098.99
-            weights = { Intellect = 0.60, Spirit = 0.28, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.12, FireSpellPower = 0.88, FrostSpellPower = 0.00, Crit = 13.30, Haste = 10.69, SpellPenetration = 2.58, MP5 = 0.55, Mana = 0.01 },
+        ["magier_feuer"] = { -- Fire: DPS 1089.20
+            weights = { Intellect = 0.61, Spirit = 0.29, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.12, FireSpellPower = 0.88, FrostSpellPower = 0.00, Crit = 12.80, Haste = 10.82, SpellPenetration = 2.59, MP5 = 0.54, Mana = 0.00 },
             spellHit = true,
-            points = { Hit = { { 7.0, 20.12 }, { 16.9, 1.53 }, { 26.9, 0.00 } } },
+            points = { Hit = { { 7.0, 20.25 }, { 16.9, 1.63 }, { 26.9, 0.00 } } },
         },
-        ["magier_frost"] = { -- Frost: DPS 996.54
-            weights = { Intellect = 0.21, Spirit = 0.01, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.00, FireSpellPower = 0.00, FrostSpellPower = 1.00, Crit = 9.72, Haste = 11.58, SpellPenetration = 2.04, MP5 = 0.02, Mana = 0.01 },
+        ["magier_frost"] = { -- Frost: DPS 996.67
+            weights = { Intellect = 0.21, Spirit = 0.00, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.00, FireSpellPower = 0.00, FrostSpellPower = 1.00, Crit = 9.74, Haste = 11.80, SpellPenetration = 2.04, MP5 = 0.01, Mana = 0.01 },
             spellHit = true,
-            points = { Hit = { { 7.0, 17.87 }, { 11.5, 0.44 }, { 21.5, 0.00 } } },
+            points = { Hit = { { 7.0, 17.91 }, { 11.5, 0.38 }, { 21.5, 0.00 } } },
         },
-        ["hexenmeister_gebrechen"] = { -- Affliction: DPS 1109.73
-            weights = { Intellect = 0.38, Spirit = 0.00, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 10.64, Haste = 4.93, SpellPenetration = 0.41, MP5 = 0.31 },
+        ["hexenmeister_gebrechen"] = { -- Affliction: DPS 1108.14
+            weights = { Intellect = 0.38, Spirit = 0.00, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 10.64, Haste = 4.93, SpellPenetration = 0.40, MP5 = 0.31 },
             spellHit = true,
             points = { Hit = { { 5.0, 7.95 }, { 12.2, 7.46 }, { 22.2, 0.00 } } },
         },
-        ["hexenmeister_daemonologie"] = { -- Demonology: DPS 1093.49
-            weights = { Intellect = 0.34, Spirit = 0.05, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.76, ShadowSpellPower = 0.24, Crit = 8.53, Haste = 11.02, SpellPenetration = 1.64, MP5 = 0.32 },
+        ["hexenmeister_daemonologie"] = { -- Demonology: DPS 1055.29
+            weights = { Intellect = 0.34, Spirit = 0.09, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.76, ShadowSpellPower = 0.24, Crit = 8.49, Haste = 8.31, SpellPenetration = 1.64, MP5 = 0.35 },
             spellHit = true,
-            points = { Hit = { { 1.0, 14.83 }, { 14.1, 13.03 }, { 24.1, 0.00 } } },
+            points = { Hit = { { 1.0, 14.50 }, { 14.1, 12.79 }, { 24.1, 0.00 } } },
         },
-        ["hexenmeister_zerstoerung"] = { -- Destruction: DPS 1047.53
-            weights = { Intellect = 0.32, Spirit = 0.20, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.68, ShadowSpellPower = 0.32, Crit = 9.95, Haste = 8.48, SpellPenetration = 1.47, MP5 = 0.38 },
+        ["hexenmeister_zerstoerung"] = { -- Destruction: DPS 1046.50
+            weights = { Intellect = 0.29, Spirit = 0.14, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.68, ShadowSpellPower = 0.32, Crit = 9.77, Haste = 8.46, SpellPenetration = 1.49, MP5 = 0.33 },
             spellHit = true,
-            points = { Hit = { { 5.0, 14.10 }, { 16.8, 0.46 }, { 26.8, 0.00 } } },
+            points = { Hit = { { 5.0, 14.34 }, { 16.8, 0.29 }, { 26.8, 0.00 } } },
         },
-        ["druide_gleichgewicht"] = { -- Balance: DPS 1023.66
-            weights = { Intellect = 0.27, Spirit = 0.03, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.66, NatureSpellPower = 0.34, Crit = 9.56, Haste = 9.16, SpellPenetration = 1.90, MP5 = 0.09 },
+        ["druide_gleichgewicht"] = { -- Balance: DPS 1023.65
+            weights = { Intellect = 0.28, Spirit = 0.04, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.66, NatureSpellPower = 0.34, Crit = 9.49, Haste = 9.12, SpellPenetration = 1.90, MP5 = 0.10 },
             spellHit = true,
-            points = { Hit = { { 4.0, 12.84 }, { 15.6, 10.26 }, { 25.6, 0.00 } } },
+            points = { Hit = { { 4.0, 12.60 }, { 15.6, 10.29 }, { 25.6, 0.00 } } },
         },
-        ["druide_katze"] = { -- Feral Cat: DPS 984.79
-            weights = { Strength = 1.00, Agility = 1.11, AttackPower = 0.41, Crit = 12.49, Haste = 4.47, ArmorPenetration = 0.14, WeaponDamage = 3.54, WeaponSkill = 7.12 },
+        ["druide_katze"] = { -- Feral Cat: DPS 991.26
+            weights = { Strength = 1.00, Agility = 1.11, AttackPower = 0.41, Crit = 12.14, Haste = 4.30, ArmorPenetration = 0.14, WeaponDamage = 3.55, WeaponSkill = 7.00 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 8.21 }, { 8.0, 0.00 } }, Hit = { { 2.0, 8.60 }, { 4.0, 8.53 }, { 14.0, 0.26 } } },
+            points = { AvoidanceReduction = { { 0.0, 8.21 }, { 8.0, 0.00 } }, Hit = { { 2.0, 8.63 }, { 4.7, 8.50 }, { 14.7, 0.05 } } },
         },
         ["druide_baer_threat"] = { -- Feral Bear (threat): TPS 2009.88
-            weights = { Strength = 1.00, Agility = 0.52, AttackPower = 0.45, Crit = 10.44, Haste = 3.58, ArmorPenetration = 0.15, WeaponDamage = 6.36, WeaponSkill = 4.03 },
+            weights = { Strength = 1.00, Agility = 0.52, AttackPower = 0.45, Crit = 10.44, Haste = 3.58, ArmorPenetration = 0.15, WeaponDamage = 6.36, WeaponSkill = 4.02 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 2.0, 27.72 }, { 3.1, 26.09 }, { 11.1, 11.05 } }, Hit = { { 4.0, 14.91 }, { 5.3, 14.02 }, { 15.3, 0.63 } } },
+            points = { AvoidanceReduction = { { 2.0, 27.71 }, { 3.1, 26.09 }, { 11.1, 11.06 } }, Hit = { { 4.0, 14.90 }, { 5.3, 14.03 }, { 15.3, 0.63 } } },
         },
-        ["krieger_waffen_aoe"] = { -- Arms AoE: DPS 994.89
-            weights = { Strength = 1.00, Agility = 0.58, AttackPower = 0.45, Crit = 10.13, Haste = 4.74, ArmorPenetration = 0.15, WeaponDamage = 7.67, WeaponDamageOH = 0.00, WeaponSkill = 3.94 },
+        ["krieger_waffen_aoe"] = { -- Arms AoE: DPS 988.02
+            weights = { Strength = 1.00, Agility = 0.58, AttackPower = 0.45, Crit = 10.16, Haste = 4.76, ArmorPenetration = 0.15, WeaponDamage = 7.68, WeaponDamageOH = 0.00, WeaponSkill = 3.95 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 6.95 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.65 }, { 1.0, 14.47 }, { 11.0, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 7.01 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.72 }, { 1.0, 14.56 }, { 11.0, 0.00 } } },
         },
-        ["krieger_furor_aoe"] = { -- Fury AoE: DPS 898.13
-            weights = { Strength = 1.00, Agility = 0.55, AttackPower = 0.45, Crit = 11.22, Haste = 4.83, ArmorPenetration = 0.14, WeaponDamage = 4.24, WeaponDamageOH = 2.13, WeaponSkill = 2.98 },
+        ["krieger_furor_aoe"] = { -- Fury AoE: DPS 894.34
+            weights = { Strength = 1.00, Agility = 0.56, AttackPower = 0.45, Crit = 11.10, Haste = 4.84, ArmorPenetration = 0.14, WeaponDamage = 4.25, WeaponDamageOH = 2.13, WeaponSkill = 2.98 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 11.61 }, { 8.0, 0.00 } }, Hit = { { 0.0, 11.57 }, { 1.0, 12.06 }, { 11.0, 4.23 } } },
+            points = { AvoidanceReduction = { { 0.0, 11.65 }, { 8.0, 0.00 } }, Hit = { { 0.0, 11.59 }, { 1.0, 12.00 }, { 11.0, 4.21 } } },
         },
-        ["paladin_vergeltung_aoe"] = { -- Retribution AoE: DPS 1439.65
+        ["paladin_vergeltung_aoe"] = { -- Retribution AoE: DPS 1439.52
             weights = { Strength = 1.00, Agility = 0.68, Intellect = 0.68, AttackPower = 0.40, SpellPower = 0.85, HealingPower = 0.28, HolySpellPower = 0.85, Crit = 15.27, Haste = 10.37, ArmorPenetration = 0.10, SpellPenetration = 0.13, MP5 = 0.00, WeaponDamage = 5.68, WeaponSkill = 4.04 },
             spellHit = false,
             points = { AvoidanceReduction = { { 0.0, 21.65 }, { 6.6, 0.00 }, { 14.6, 0.00 } }, Hit = { { 2.0, 32.06 }, { 7.4, 0.00 }, { 17.4, 0.00 } } },
         },
-        ["j_ger_tierherrschaft_aoe"] = { -- Beast Mastery AoE: DPS 1315.37
-            weights = { Strength = 0.01, Agility = 1.00, Intellect = 0.40, AttackPower = 0.01, RangedAttackPower = 0.33, Crit = 13.13, Haste = 17.01, ArmorPenetration = 0.12, MP5 = 0.00, WeaponDamage = 0.18, RangedDPS = 3.44 },
+        ["j_ger_tierherrschaft_aoe"] = { -- Beast Mastery AoE: DPS 1313.26
+            weights = { Strength = 0.01, Agility = 1.00, Intellect = 0.40, AttackPower = 0.01, RangedAttackPower = 0.34, Crit = 13.17, Haste = 16.99, ArmorPenetration = 0.12, MP5 = 0.00, WeaponDamage = 0.18, RangedDPS = 3.48 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 3.51 }, { 8.0, 0.00 } }, Hit = { { 0.0, 16.35 }, { 7.9, 0.00 }, { 17.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 3.17 }, { 8.0, 0.00 } }, Hit = { { 0.0, 16.62 }, { 7.9, 0.00 }, { 17.9, 0.00 } } },
         },
-        ["j_ger_treffsicherheit_aoe"] = { -- Marksmanship AoE: DPS 1265.90
-            weights = { Strength = 0.01, Agility = 1.00, Intellect = 0.40, AttackPower = 0.01, RangedAttackPower = 0.34, Crit = 12.59, Haste = 15.95, ArmorPenetration = 0.13, MP5 = 0.02, WeaponDamage = 0.17, RangedDPS = 3.62 },
+        ["j_ger_treffsicherheit_aoe"] = { -- Marksmanship AoE: DPS 1262.56
+            weights = { Strength = 0.01, Agility = 1.00, Intellect = 0.41, AttackPower = 0.01, RangedAttackPower = 0.34, Crit = 12.76, Haste = 16.00, ArmorPenetration = 0.13, MP5 = 0.02, WeaponDamage = 0.17, RangedDPS = 3.66 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 1.21 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.83 }, { 7.9, 0.00 }, { 17.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 1.37 }, { 8.0, 0.00 } }, Hit = { { 0.0, 15.84 }, { 7.9, 0.00 }, { 17.9, 0.00 } } },
         },
-        ["schurke_kampf_aoe"] = { -- Combat AoE: DPS 1205.94
-            weights = { Strength = 0.63, Agility = 1.00, AttackPower = 0.57, Crit = 11.19, Haste = 8.97, ArmorPenetration = 0.21, SpellPenetration = 0.13, WeaponDamage = 5.50, WeaponDamageOH = 2.07, WeaponSkill = 4.78 },
+        ["schurke_kampf_aoe"] = { -- Combat AoE: DPS 1195.97
+            weights = { Strength = 0.63, Agility = 1.00, AttackPower = 0.57, Crit = 11.20, Haste = 8.89, ArmorPenetration = 0.20, SpellPenetration = 0.13, WeaponDamage = 5.49, WeaponDamageOH = 2.07, WeaponSkill = 4.77 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 2.0, 11.75 }, { 10.0, 0.00 } }, Hit = { { 5.0, 13.58 }, { 14.3, 8.62 }, { 24.3, 5.87 } } },
+            points = { AvoidanceReduction = { { 2.0, 11.74 }, { 10.0, 0.00 } }, Hit = { { 5.0, 13.61 }, { 14.3, 8.66 }, { 24.3, 5.90 } } },
         },
-        ["priester_schatten_aoe"] = { -- Shadow AoE: DPS 1336.91
-            weights = { Intellect = 0.26, Spirit = 0.06, SpellPower = 1.00, HealingPower = 0.33, HolySpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 13.24, Haste = 2.49, SpellPenetration = 1.48, MP5 = 0.08, Mana = 0.00 },
+        ["priester_schatten_aoe"] = { -- Shadow AoE: DPS 1337.78
+            weights = { Intellect = 0.26, Spirit = 0.05, SpellPower = 1.00, HealingPower = 0.33, HolySpellPower = 0.00, ShadowSpellPower = 1.00, Crit = 13.24, Haste = 2.30, SpellPenetration = 1.49, MP5 = 0.07, Mana = 0.00 },
             spellHit = true,
-            points = { Hit = { { 5.0, 7.31 }, { 13.2, 0.00 }, { 23.2, 0.00 } } },
+            points = { Hit = { { 5.0, 7.25 }, { 13.2, 0.00 }, { 23.2, 0.00 } } },
         },
-        ["schamane_elementar_aoe"] = { -- Elemental AoE: DPS 1639.91
-            weights = { Intellect = 0.97, Spirit = 0.64, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.32, NatureSpellPower = 0.68, Crit = 12.91, Haste = 10.93, SpellPenetration = 2.33, MP5 = 1.79 },
+        ["schamane_elementar_aoe"] = { -- Elemental AoE: DPS 1640.22
+            weights = { Intellect = 0.96, Spirit = 0.67, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.32, NatureSpellPower = 0.68, Crit = 12.94, Haste = 10.97, SpellPenetration = 2.33, MP5 = 1.80 },
             spellHit = true,
-            points = { Hit = { { 5.0, 21.25 }, { 16.9, 0.00 }, { 26.9, 0.00 } } },
+            points = { Hit = { { 5.0, 21.24 }, { 16.9, 0.00 }, { 26.9, 0.00 } } },
         },
-        ["schamane_verstaerker_aoe"] = { -- Enhancement AoE: DPS 1735.08
-            weights = { Strength = 1.00, Agility = 0.70, Intellect = 1.52, AttackPower = 0.45, SpellPower = 1.19, HealingPower = 0.40, NatureSpellPower = 0.28, Crit = 24.25, Haste = 14.56, ArmorPenetration = 0.19, SpellPenetration = 2.73, MP5 = 0.40, WeaponDamage = 6.47, WeaponDamageOH = 0.00, WeaponSkill = 7.69 },
+        ["schamane_verstaerker_aoe"] = { -- Enhancement AoE: DPS 1708.92
+            weights = { Strength = 1.00, Agility = 0.66, Intellect = 1.66, AttackPower = 0.45, SpellPower = 1.16, HealingPower = 0.39, NatureSpellPower = 0.26, Crit = 22.44, Haste = 14.39, ArmorPenetration = 0.20, SpellPenetration = 2.51, MP5 = 0.74, WeaponDamage = 6.47, WeaponDamageOH = 0.00, WeaponSkill = 7.90 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 25.52 }, { 3.9, 24.34 }, { 11.9, 0.00 } }, Hit = { { 2.0, 25.51 }, { 7.9, 0.00 }, { 17.9, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 26.49 }, { 4.1, 25.42 }, { 12.1, 0.00 } }, Hit = { { 2.0, 26.33 }, { 9.0, 0.00 }, { 19.0, 0.00 } } },
         },
-        ["magier_arkan_aoe"] = { -- Arcane AoE: DPS 1508.79
-            weights = { Intellect = 1.39, Spirit = 2.73, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.99, FireSpellPower = 0.01, FrostSpellPower = 0.00, Crit = 19.50, Haste = 10.57, SpellPenetration = 4.19, MP5 = 2.67, Mana = 0.04 },
+        ["magier_arkan_aoe"] = { -- Arcane AoE: DPS 1509.36
+            weights = { Intellect = 1.39, Spirit = 2.74, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.99, FireSpellPower = 0.01, FrostSpellPower = 0.00, Crit = 19.54, Haste = 10.37, SpellPenetration = 4.19, MP5 = 2.69, Mana = 0.04 },
         },
-        ["magier_feuer_aoe"] = { -- Fire AoE: DPS 1186.46
-            weights = { Intellect = 1.29, Spirit = 3.05, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.98, FireSpellPower = 0.02, FrostSpellPower = 0.00, Crit = 12.12, Haste = 0.00, SpellPenetration = 4.46, MP5 = 3.20, Mana = 0.05 },
+        ["magier_feuer_aoe"] = { -- Fire AoE: DPS 1187.54
+            weights = { Intellect = 1.31, Spirit = 3.06, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.98, FireSpellPower = 0.02, FrostSpellPower = 0.00, Crit = 12.17, Haste = 0.00, SpellPenetration = 4.46, MP5 = 3.21, Mana = 0.05 },
         },
-        ["magier_frost_aoe"] = { -- Frost AoE: DPS 1391.18
-            weights = { Intellect = 2.18, Spirit = 1.35, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.00, FireSpellPower = 0.00, FrostSpellPower = 1.00, Crit = 25.08, Haste = 6.33, SpellPenetration = 5.41, MP5 = 1.97, Mana = 0.01 },
+        ["magier_frost_aoe"] = { -- Frost AoE: DPS 1470.67
+            weights = { Intellect = 2.01, Spirit = 1.65, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.00, FireSpellPower = 0.00, FrostSpellPower = 1.00, Crit = 24.13, Haste = 5.78, SpellPenetration = 5.22, MP5 = 2.77, Mana = 0.06 },
         },
-        ["hexenmeister_gebrechen_aoe"] = { -- Affliction AoE: DPS 1011.58
-            weights = { Intellect = 1.15, Spirit = 0.44, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.36, ShadowSpellPower = 0.64, Crit = 23.05, Haste = 6.75, SpellPenetration = 9.63, MP5 = 1.31 },
+        ["hexenmeister_gebrechen_aoe"] = { -- Affliction AoE: DPS 1011.54
+            weights = { Intellect = 1.15, Spirit = 0.44, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.36, ShadowSpellPower = 0.64, Crit = 23.05, Haste = 6.75, SpellPenetration = 9.61, MP5 = 1.31 },
             spellHit = true,
             points = { Hit = { { 5.0, 37.59 }, { 12.2, 0.00 }, { 22.2, 0.00 } } },
         },
-        ["hexenmeister_daemonologie_aoe"] = { -- Demonology AoE: DPS 1567.73
-            weights = { Intellect = 2.83, Spirit = 0.72, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.57, ShadowSpellPower = 0.43, Crit = 53.11, Haste = 12.11, SpellPenetration = 11.33, MP5 = 2.89 },
+        ["hexenmeister_daemonologie_aoe"] = { -- Demonology AoE: DPS 1548.11
+            weights = { Intellect = 2.63, Spirit = 0.73, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.60, ShadowSpellPower = 0.40, Crit = 54.90, Haste = 9.03, SpellPenetration = 11.79, MP5 = 3.05 },
             spellHit = true,
-            points = { Hit = { { 1.0, 74.60 }, { 14.1, 0.00 }, { 24.1, 0.00 } } },
+            points = { Hit = { { 1.0, 75.90 }, { 14.1, 0.00 }, { 24.1, 0.00 } } },
         },
-        ["hexenmeister_zerstoerung_aoe"] = { -- Destruction AoE: DPS 1475.71
-            weights = { Intellect = 1.91, Spirit = 0.46, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.50, ShadowSpellPower = 0.50, Crit = 45.34, Haste = 13.50, SpellPenetration = 9.38, MP5 = 2.07 },
+        ["hexenmeister_zerstoerung_aoe"] = { -- Destruction AoE: DPS 1465.60
+            weights = { Intellect = 1.92, Spirit = 0.47, SpellPower = 1.00, HealingPower = 0.33, FireSpellPower = 0.50, ShadowSpellPower = 0.50, Crit = 45.49, Haste = 13.84, SpellPenetration = 9.37, MP5 = 2.08 },
             spellHit = true,
-            points = { Hit = { { 5.0, 53.35 }, { 16.8, 0.00 }, { 26.8, 0.00 } } },
+            points = { Hit = { { 5.0, 53.15 }, { 16.8, 0.00 }, { 26.8, 0.00 } } },
         },
-        ["druide_gleichgewicht_aoe"] = { -- Balance AoE: DPS 1500.32
-            weights = { Intellect = 0.44, Spirit = 0.17, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.27, NatureSpellPower = 0.73, Crit = 14.58, Haste = 14.38, SpellPenetration = 1.32, MP5 = 0.33 },
+        ["druide_gleichgewicht_aoe"] = { -- Balance AoE: DPS 1500.18
+            weights = { Intellect = 0.45, Spirit = 0.17, SpellPower = 1.00, HealingPower = 0.33, ArcaneSpellPower = 0.27, NatureSpellPower = 0.73, Crit = 14.70, Haste = 14.46, SpellPenetration = 1.32, MP5 = 0.34 },
             spellHit = true,
-            points = { Hit = { { 4.0, 4.05 }, { 15.6, 0.00 }, { 25.6, 0.00 } } },
+            points = { Hit = { { 4.0, 4.12 }, { 15.6, 0.00 }, { 25.6, 0.00 } } },
         },
-        ["druide_katze_aoe"] = { -- Feral Cat AoE: DPS 1062.50
-            weights = { Strength = 1.00, Agility = 0.92, AttackPower = 0.41, Crit = 8.74, Haste = 3.73, ArmorPenetration = 0.07, WeaponDamage = 2.21, WeaponSkill = 3.78 },
+        ["druide_katze_aoe"] = { -- Feral Cat AoE: DPS 1070.79
+            weights = { Strength = 1.00, Agility = 0.92, AttackPower = 0.41, Crit = 8.79, Haste = 3.90, ArmorPenetration = 0.07, WeaponDamage = 2.22, WeaponSkill = 3.78 },
             spellHit = false,
-            points = { AvoidanceReduction = { { 0.0, 6.28 }, { 8.0, 0.00 } }, Hit = { { 2.0, 6.70 }, { 4.0, 6.81 }, { 14.0, 0.00 } } },
+            points = { AvoidanceReduction = { { 0.0, 5.55 }, { 8.0, 0.00 } }, Hit = { { 2.0, 6.68 }, { 4.7, 6.18 }, { 14.7, 0.00 } } },
         },
-        ["druide_wiederherstellung"] = { -- Restoration Druid: HPS 1044.00, 2197.63 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.12, Spirit = 1.83, HealingPower = 1.00, Crit = 11.50, Haste = 7.47, MP5 = 2.45, Mana = 0.04 },
+        ["druide_wiederherstellung"] = { -- Restoration Druid: HPS 1043.83, 2197.90 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.12, Spirit = 1.83, HealingPower = 1.00, Crit = 11.50, Haste = 7.48, MP5 = 2.45, Mana = 0.04 },
         },
-        ["druide_wiederherstellung_aoe"] = { -- Restoration Druid: HPS 1044.00, 2197.63 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.12, Spirit = 1.83, HealingPower = 1.00, Crit = 11.50, Haste = 7.47, MP5 = 2.45, Mana = 0.04 },
+        ["druide_wiederherstellung_aoe"] = { -- Restoration Druid: HPS 1043.83, 2197.90 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.12, Spirit = 1.83, HealingPower = 1.00, Crit = 11.50, Haste = 7.48, MP5 = 2.45, Mana = 0.04 },
         },
-        ["schamane_wiederherstellung"] = { -- Restoration Shaman: HPS 817.43, 1282.53 with mana to spare (50% of the weights)
+        ["schamane_wiederherstellung"] = { -- Restoration Shaman: HPS 817.51, 1282.90 with mana to spare (50% of the weights)
             weights = { Intellect = 1.01, Spirit = 0.61, HealingPower = 1.00, Crit = 7.92, Haste = 9.07, MP5 = 1.49, Mana = 0.05 },
         },
-        ["schamane_wiederherstellung_aoe"] = { -- Restoration Shaman: HPS 817.43, 1282.53 with mana to spare (50% of the weights)
+        ["schamane_wiederherstellung_aoe"] = { -- Restoration Shaman: HPS 817.51, 1282.90 with mana to spare (50% of the weights)
             weights = { Intellect = 1.01, Spirit = 0.61, HealingPower = 1.00, Crit = 7.92, Haste = 9.07, MP5 = 1.49, Mana = 0.05 },
         },
-        ["paladin_heilig"] = { -- Holy Paladin: HPS 273.00, 1007.43 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.16, Spirit = 0.38, HealingPower = 1.00, Crit = 22.57, Haste = 16.04, MP5 = 1.81, Mana = 0.02 },
+        ["paladin_heilig"] = { -- Holy Paladin: HPS 272.87, 1008.58 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.15, Spirit = 0.38, HealingPower = 1.00, Crit = 22.57, Haste = 16.95, MP5 = 1.82, Mana = 0.02 },
         },
-        ["paladin_heilig_aoe"] = { -- Holy Paladin: HPS 273.00, 1007.43 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.16, Spirit = 0.38, HealingPower = 1.00, Crit = 22.57, Haste = 16.04, MP5 = 1.81, Mana = 0.02 },
+        ["paladin_heilig_aoe"] = { -- Holy Paladin: HPS 272.87, 1008.58 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.15, Spirit = 0.38, HealingPower = 1.00, Crit = 22.57, Haste = 16.95, MP5 = 1.82, Mana = 0.02 },
         },
-        ["priester_heilig"] = { -- Holy Priest: HPS 594.57, 1129.86 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.30, Spirit = 1.00, HealingPower = 1.00, Crit = 6.89, Haste = 2.15, Mana = 0.04 },
+        ["priester_heilig"] = { -- Holy Priest: HPS 594.43, 1130.05 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.29, Spirit = 1.00, HealingPower = 1.00, Crit = 6.89, Haste = 2.15, Mana = 0.04 },
         },
-        ["priester_heilig_aoe"] = { -- Holy Priest: HPS 594.57, 1129.86 with mana to spare (50% of the weights)
-            weights = { Intellect = 1.30, Spirit = 1.00, HealingPower = 1.00, Crit = 6.89, Haste = 2.15, Mana = 0.04 },
+        ["priester_heilig_aoe"] = { -- Holy Priest: HPS 594.43, 1130.05 with mana to spare (50% of the weights)
+            weights = { Intellect = 1.29, Spirit = 1.00, HealingPower = 1.00, Crit = 6.89, Haste = 2.15, Mana = 0.04 },
         },
-        ["priester_disziplin"] = { -- Discipline Priest: HPS 564.14, 724.15 with mana to spare (50% of the weights)
+        ["priester_disziplin"] = { -- Discipline Priest: HPS 564.59, 723.75 with mana to spare (50% of the weights)
             weights = { Intellect = 1.02, Spirit = 0.53, HealingPower = 1.00, Crit = 7.40, Haste = 0.00, MP5 = 1.47, Mana = 0.06 },
         },
-        ["priester_disziplin_aoe"] = { -- Discipline Priest: HPS 564.14, 724.15 with mana to spare (50% of the weights)
+        ["priester_disziplin_aoe"] = { -- Discipline Priest: HPS 564.59, 723.75 with mana to spare (50% of the weights)
             weights = { Intellect = 1.02, Spirit = 0.53, HealingPower = 1.00, Crit = 7.40, Haste = 0.00, MP5 = 1.47, Mana = 0.06 },
         },
     },
